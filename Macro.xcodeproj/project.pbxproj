@@ -35,11 +35,6 @@
 			path = Macro;
 			sourceTree = "<group>";
 		};
-		813B16232FB1B50D00BE82DF /* MacroTests */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = MacroTests;
-			sourceTree = "<group>";
-		};
 		813B162D2FB1B50D00BE82DF /* MacroUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = MacroUITests;
@@ -76,7 +71,6 @@
 			isa = PBXGroup;
 			children = (
 				813B16152FB1B50C00BE82DF /* Macro */,
-				813B16232FB1B50D00BE82DF /* MacroTests */,
 				813B162D2FB1B50D00BE82DF /* MacroUITests */,
 				813B16142FB1B50C00BE82DF /* Products */,
 			);
@@ -129,9 +123,6 @@
 			);
 			dependencies = (
 				813B16222FB1B50D00BE82DF /* PBXTargetDependency */,
-			);
-			fileSystemSynchronizedGroups = (
-				813B16232FB1B50D00BE82DF /* MacroTests */,
 			);
 			name = MacroTests;
 			packageProductDependencies = (
