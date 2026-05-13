@@ -1,6 +1,7 @@
-//component : glass button orange 
+//component : glass button orange
 import SwiftUI
 struct GlassButton : View{
+    
     var body : some View {
         VStack{
             HStack{
@@ -14,13 +15,20 @@ struct GlassButton : View{
                                 .frame(width: 48 , height: 48)
                                 .glassEffect()
                         }
+                        .overlay{
+                            Circle()
+                                .stroke(Color.white.opacity(0.6))
+                            
+                        }
                         .frame(width: 48 , height: 48)
                         .glassEffect()
                 }
             }
         }
     }
+    
 }
+
 #Preview {
    
             GlassButton()
