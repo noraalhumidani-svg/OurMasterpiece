@@ -9,7 +9,7 @@ struct ContentField: View {
         TextField(" Describe the spot...", text: $text, axis: .vertical)
             .lineLimit(1...)
             .padding()
-            .background(Color.black.opacity(0.2))
+            .background(Color(.systemGray3).opacity(0.2))
             .glassEffect(in: RoundedRectangle(cornerRadius: 12))
             .padding(.horizontal)
     }
