@@ -3,10 +3,15 @@
  
  هنا طريقة المناداه بتكون :
  
- ل بين اليوزر
- SpotPin(isMyPin: true , imageName : "الافاتار")
+  Pin اليوزر
+ 
+ SpotPin(isMyPin: true , imageName : "الافاتار"){
+    showPost = true
+ }
  
  الفريند نغير من ترو الى فولس
+ 
+ 
  */
 
 
@@ -27,10 +32,12 @@ struct PinShape: Shape {
             startAngle: .degrees(150),
             endAngle: .degrees(30),
             clockwise: false
+            
         )
 
         path.addLine(to: CGPoint(x: rect.midX, y: rect.height))
         path.closeSubpath()
+        
 
         return path
     }
@@ -40,32 +47,56 @@ struct PinShape: Shape {
 struct SpotPin: View {
     var imageName: String? = nil
     var isMyPin: Bool = false
+    var action: () -> Void = {}
 
     var body: some View {
-        ZStack(alignment: .top) {
-
-            PinShape()
-                .fill(isMyPin ? Color("PrimaryColor") : Color.gray)
-                .frame(width: 39, height: 48)
-
-            
-            //inner circle that will contain avatar later
-            Circle()
-                .fill(Color.yellow)
-                .frame(width: 30, height: 30)
-                .overlay {
-                    if let imageName {
-                        Image(imageName)
-                            .resizable()
-                            .scaledToFill()
-                            .clipShape(Circle())
-                    } else {
-                        Image(systemName: "person.fill")
-                            .foregroundStyle(isMyPin ? Color("PrimaryColor") : Color.gray)
-                            .font(.title)
-                    }
+        Button(action: action){
+            ZStack(alignment: .top) {
+                
+                if isMyPin {
+                    PinShape()
+                        .fill(Color("PrimaryColor"))
+                        .frame(width: 39, height: 48)
+                    
+                } else {
+                    
+                    PinShape()
+                        .fill(.ultraThinMaterial)
+                        .frame(width: 39, height: 48)
+                    
+                    
+                    
+                    PinShape()
+                        .fill(Color(.systemGray3).opacity(0.4))
+                        .frame(width: 39, height: 48)
+                    
+                    
+                    PinShape()
+                        .stroke(Color.white.opacity(0.2), lineWidth: 1)
+                        .frame(width: 39, height: 48)
+                    
                 }
-                .padding(.top, 5)
+                
+                //inner circle that will contain avatar later
+                Circle()
+                    .fill(Color.yellow)
+                    .frame(width: 30, height: 30)
+                    .overlay {
+                        if let imageName {
+                            Image(imageName)
+                                .resizable()
+                                .scaledToFill()
+                                .clipShape(Circle())
+                        } else {
+                            Image(systemName: "person.fill")
+                                .foregroundStyle(isMyPin ? Color.white : Color.white)
+                                .font(.title)
+                        }
+                    }
+                
+                    .padding(.top, 5)
+                
+            }
         }
     }
 }
