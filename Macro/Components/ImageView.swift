@@ -23,6 +23,7 @@ struct ImageView: View {
                                     .clipShape(RoundedRectangle(cornerRadius: 56))
                             }
                         }
+            .frame(height: 540)
         
             .frame(maxWidth: .infinity , maxHeight: 540)
         
