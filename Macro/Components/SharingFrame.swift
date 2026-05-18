@@ -32,13 +32,13 @@ struct SocialMediaComponent: View {
 
     var body: some View {
 
-        VStack(alignment: .center, spacing: 15) {
+        VStack(alignment: .leading, spacing: 15) {
 
             Text("Find friends from other apps")
                 .foregroundColor(.white.opacity(0.30))
                 .font(.system(size: 14, weight: .medium))
 
-            HStack(spacing: 25) {
+            HStack() {
 
                 SocialButtonComponent(
                     imageName: "snapchat",
@@ -47,7 +47,7 @@ struct SocialMediaComponent: View {
                         openApp("")
                     }
                 )
-
+Spacer()
                 SocialButtonComponent(
                     imageName: "whatsApp",
                     color: .green,
@@ -55,7 +55,7 @@ struct SocialMediaComponent: View {
                         openApp("")
                     }
                 )
-
+                Spacer()
                 SocialButtonComponent(
                     imageName: "insta",
                     color: .pink,
@@ -63,7 +63,7 @@ struct SocialMediaComponent: View {
                         openApp("")
                     }
                 )
-
+                Spacer()
                 SocialButtonComponent(
                     imageName: "link",
                     color: .gray,
@@ -73,11 +73,9 @@ struct SocialMediaComponent: View {
                 )
             }
         }
-        .padding(.leading, 21)
-        .padding(.trailing, 23)
-        .padding(.top, 9)
-        .padding(.bottom, 15)
-        .frame(width: 360, height: 110, alignment: .center)
+        .padding(.horizontal, 24)
+             .padding(.vertical, 16)
+             .frame(maxWidth: .infinity, minHeight: 110, alignment: .center).glassEffect(in: .rect(cornerRadius: 16))
         .background(Color.gray.opacity(0.24))
         .overlay(
             RoundedRectangle(cornerRadius: 10)

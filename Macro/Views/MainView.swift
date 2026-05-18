@@ -2,6 +2,7 @@ import SwiftUI
 import MapKit
 
 struct MainView: View {
+    @State private var showFriends = false
     @State private var position: MapCameraPosition =
         .region(
             MKCoordinateRegion(
@@ -32,28 +33,29 @@ struct MainView: View {
 
             VStack {
                 HStack {
-                    // ptofile icon HERE
                     ProfileButton()
+                    
                     Spacer()
-                    // FRIENDS BAR
-                    FriendsDisplayButton()
+                    
+                    FriendsDisplayButton(friendsCount: 5, action: {
+                        showFriends = true
+                    })
+                    
                     Spacer()
-                    // RIGHT ICON FOR THE LEADERBOARED
+                    
                     ZStack {
                         CircularGlassButtonComponent()
                         Image(systemName: "star.fill")
                             .foregroundColor(.black)
-                            // i increased the size more than it is in figma , its 19 in figma
                             .font(.system(size: 22, weight: .semibold))
                     }
-                }
+                }                          // ← HStack closes here
                 .padding(.horizontal)
                 .padding(.top, 2)
+           
 
                 Spacer()
 
-                // Removed the VStack that previously tried to host Annotation
-                // If you need more overlay content above the map, place it here.
 
                 HStack {
                     ZStack {
@@ -67,6 +69,8 @@ struct MainView: View {
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.trailing, 27)
                 .padding(.bottom, 35)
+            } .sheet(isPresented: $showFriends) {
+                FriendsSheetView()
             }
         }
     }

@@ -8,7 +8,7 @@
 
 import SwiftUI
 
-struct FriendRowt: View {
+struct FriendRow: View {
     let name: String
     let isFriend: Bool
     let onAccept: () -> Void
@@ -19,7 +19,7 @@ struct FriendRowt: View {
         HStack(spacing: 10) {
             Circle()
                 .fill(Color.purple)
-                .frame(width: 42, height: 42)
+                .frame(width: 50, height: 50)
                 .overlay(
                     Image(systemName: "triangle.fill")
                         .foregroundColor(.white)
@@ -57,7 +57,7 @@ struct FriendRowt: View {
 }
 
 #Preview {
-    FriendRowt(
+    FriendRow(
         name: "Name",
         isFriend: false,
         onAccept: {},
