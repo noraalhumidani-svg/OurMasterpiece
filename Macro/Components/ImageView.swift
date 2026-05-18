@@ -24,7 +24,7 @@ struct ImageView: View {
                             }
                         }
         
-                        .frame(width:342 , height: 540)
+            .frame(maxWidth: .infinity , maxHeight: 540)
         
         
     }
