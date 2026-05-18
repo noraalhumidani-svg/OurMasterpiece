@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct Avatar: View {
-    var imageUrl : String = "https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png"
+    var imageUrl : String
+   var size : CGFloat = 176
     var body: some View {
         AsyncImage(url: URL(string: imageUrl)) { image in
             image
@@ -10,7 +11,7 @@ struct Avatar: View {
         } placeholder: {
             ProgressView()
         }
-        .frame(width: 176, height: 176).background(Color("PrimaryColor"))
+        .frame(width: size, height: size).background(Color("PrimaryColor"))
         .clipShape(Circle())
         
     }
@@ -18,5 +19,5 @@ struct Avatar: View {
 
 
 #Preview {
-    Avatar()
+    Avatar(imageUrl: "https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png")
 }
