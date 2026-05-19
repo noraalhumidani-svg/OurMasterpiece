@@ -13,7 +13,7 @@ struct RankedUserList: View {
                 HStack {
                     Text("\(index + 1)")
                         .font(.headline)
-                        .frame(width: 24)
+//                        .frame(width: 24)
 
                     Avatar(imageUrl: user.imageUrl, size: 50)
 
@@ -36,7 +36,7 @@ struct RankedUserList: View {
              
 
                 if index < users.count - 1 {
-                    Divider().padding(.horizontal)
+                    Divider()
                 }
             }
         }

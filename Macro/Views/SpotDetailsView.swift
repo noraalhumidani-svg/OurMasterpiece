@@ -23,6 +23,7 @@ struct SpotDetailsView: View {
             }
             ContentField(text: $text)
             //primary button
+            PrimaryButton(buttonLabel: "Visit")
         }.padding() .presentationDetents([.medium, .large])
         
     }

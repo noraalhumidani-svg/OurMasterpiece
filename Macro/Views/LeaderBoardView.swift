@@ -1,33 +1,41 @@
-
 import SwiftUI
-
 
 struct LeaderBoardView: View {
     @State private var selectedTab = 0
     let tabs = ["Weekly", "Monthly", "Yearly"]
 
-      var currentData: [String] { //will change it into views
-          switch selectedTab {
-          case 0: return ["1"]
-          case 1: return ["2"]
-          case 2: return ["3"]
-          default: return []
-          }
-      }
+  
+    let weeklyUsers: [RankedUser] = [
+        RankedUser(name: "Alice", spotsPosted: 120, imageUrl: ""),
+        RankedUser(name: "Bob", spotsPosted: 95, imageUrl: ""),
+        RankedUser(name: "Carol", spotsPosted: 80, imageUrl: ""),
+    ]
+    let monthlyUsers: [RankedUser] = []
+    let yearlyUsers: [RankedUser] = []
 
-      var body: some View {
-          VStack {
-              TimelineBar(tabbarItems: tabs, selectedIndex: $selectedTab)
+    private var currentUsers: [RankedUser] {
+        switch selectedTab {
+        case 0: return weeklyUsers
+        case 1: return monthlyUsers
+        case 2: return yearlyUsers
+        default: return []
+        }
+    }
 
-              ForEach(currentData, id: \.self) { item in
-                  Text(item)
-              }
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 24) {
+                TimelineBar(tabbarItems: tabs, selectedIndex: $selectedTab)
 
-              Spacer()
-          }
-      }
+                TopThreeUsers(users: currentUsers)
+
+                RankedUserList(users: currentUsers)
+            } .padding()
+           
+            .animation(.easeInOut, value: selectedTab)  
+        }
+    }
 }
-
 
 #Preview {
     LeaderBoardView()
