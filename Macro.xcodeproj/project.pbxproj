@@ -6,6 +6,15 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		813B17EC2FBDAF3E00BE82DF /* Auth in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17EB2FBDAF3E00BE82DF /* Auth */; };
+		813B17EE2FBDAF4600BE82DF /* Functions in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17ED2FBDAF4600BE82DF /* Functions */; };
+		813B17F02FBDAF4A00BE82DF /* PostgREST in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17EF2FBDAF4A00BE82DF /* PostgREST */; };
+		813B17F22FBDAF4E00BE82DF /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F12FBDAF4E00BE82DF /* Realtime */; };
+		813B17F42FBDAF5200BE82DF /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F32FBDAF5200BE82DF /* Storage */; };
+		813B17F62FBDAF5500BE82DF /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F52FBDAF5500BE82DF /* Supabase */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		813B16212FB1B50D00BE82DF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -47,6 +56,12 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				813B17F02FBDAF4A00BE82DF /* PostgREST in Frameworks */,
+				813B17EE2FBDAF4600BE82DF /* Functions in Frameworks */,
+				813B17F62FBDAF5500BE82DF /* Supabase in Frameworks */,
+				813B17EC2FBDAF3E00BE82DF /* Auth in Frameworks */,
+				813B17F42FBDAF5200BE82DF /* Storage in Frameworks */,
+				813B17F22FBDAF4E00BE82DF /* Realtime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -72,6 +87,7 @@
 			children = (
 				813B16152FB1B50C00BE82DF /* Macro */,
 				813B162D2FB1B50D00BE82DF /* MacroUITests */,
+				813B17EA2FBDAF3E00BE82DF /* Frameworks */,
 				813B16142FB1B50C00BE82DF /* Products */,
 			);
 			sourceTree = "<group>";
@@ -84,6 +100,13 @@
 				813B162A2FB1B50D00BE82DF /* MacroUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		813B17EA2FBDAF3E00BE82DF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -106,6 +129,12 @@
 			);
 			name = Macro;
 			packageProductDependencies = (
+				813B17EB2FBDAF3E00BE82DF /* Auth */,
+				813B17ED2FBDAF4600BE82DF /* Functions */,
+				813B17EF2FBDAF4A00BE82DF /* PostgREST */,
+				813B17F12FBDAF4E00BE82DF /* Realtime */,
+				813B17F32FBDAF5200BE82DF /* Storage */,
+				813B17F52FBDAF5500BE82DF /* Supabase */,
 			);
 			productName = Macro;
 			productReference = 813B16132FB1B50C00BE82DF /* Macro.app */;
@@ -186,6 +215,9 @@
 			);
 			mainGroup = 813B160A2FB1B50C00BE82DF;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 813B16142FB1B50C00BE82DF /* Products */;
 			projectDirPath = "";
@@ -386,6 +418,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Macro/Macro.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2MB3ZH2PFV;
@@ -401,7 +434,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = twq.Macro;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marreet.ourmasterpiece;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -418,6 +451,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Macro/Macro.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 2MB3ZH2PFV;
@@ -433,7 +467,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = twq.Macro;
+				PRODUCT_BUNDLE_IDENTIFIER = com.marreet.ourmasterpiece;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -569,6 +603,50 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.5.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		813B17EB2FBDAF3E00BE82DF /* Auth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Auth;
+		};
+		813B17ED2FBDAF4600BE82DF /* Functions */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Functions;
+		};
+		813B17EF2FBDAF4A00BE82DF /* PostgREST */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = PostgREST;
+		};
+		813B17F12FBDAF4E00BE82DF /* Realtime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Realtime;
+		};
+		813B17F32FBDAF5200BE82DF /* Storage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Storage;
+		};
+		813B17F52FBDAF5500BE82DF /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 813B17E92FBDAEE800BE82DF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 813B160B2FB1B50C00BE82DF /* Project object */;
 }
