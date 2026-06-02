@@ -3,6 +3,8 @@ import MapKit
 
 struct MainView: View {
     @State private var showFriends = false
+    @State private var showLeaderboard = false
+    @State private var showAddPost = false
     @State private var position: MapCameraPosition =
         .region(
             MKCoordinateRegion(
@@ -48,10 +50,14 @@ struct MainView: View {
                         Image(systemName: "star.fill")
                             .foregroundColor(.black)
                             .font(.system(size: 22, weight: .semibold))
+                            .onTapGesture {
+                                showLeaderboard = true
+                            }
                     }
+                   
                 }                          // ← HStack closes here
                 .padding(.horizontal)
-                .padding(.top, 2)
+                .padding(.top)
            
 
                 Spacer()
@@ -62,17 +68,31 @@ struct MainView: View {
                         GlassButton()
                         Image(systemName: "plus")
                             .foregroundColor(.black)
+                            .onTapGesture {
+                                showAddPost = true
+                            }
                             // i increased the size more than it is in figma , its 19 in figma
                             .font(.system(size: 22, weight: .semibold))
+                            
+                           
                     }
+                   
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.trailing, 27)
                 .padding(.bottom, 35)
+        
             } .sheet(isPresented: $showFriends) {
                 FriendsSheetView()
             }
+            .navigationDestination(isPresented: $showLeaderboard) {
+                LeaderBoardView()
+            }
+            .navigationDestination(isPresented: $showAddPost) {
+                AddSpotView()
+            }
         }
+        
     }
 }
 

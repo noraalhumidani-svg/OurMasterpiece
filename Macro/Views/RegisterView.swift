@@ -69,3 +69,6 @@ struct SignInView: View {
       .fixedSize()
     }
 }
+#Preview {
+    SignInView()
+}
