@@ -5,6 +5,7 @@ struct MainView: View {
     @State private var showFriends = false
     @State private var showLeaderboard = false
     @State private var showAddPost = false
+    @State private var usersprofile = false
     @State private var position: MapCameraPosition =
         .region(
             MKCoordinateRegion(
@@ -35,8 +36,11 @@ struct MainView: View {
 
             VStack {
                 HStack {
-                    ProfileButton()
-                    
+                    ProfileButton(){
+                        
+                        usersprofile = true
+                        
+                    }
                     Spacer()
                     
                     FriendsDisplayButton(friendsCount: 5, action: {
@@ -90,6 +94,9 @@ struct MainView: View {
             }
             .navigationDestination(isPresented: $showAddPost) {
                 AddSpotView()
+            }
+            .navigationDestination(isPresented: $usersprofile) {
+                userProfile()
             }
         }
         

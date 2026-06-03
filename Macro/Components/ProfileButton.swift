@@ -8,7 +8,7 @@ struct ProfileButton : View {
     var body: some View {
         Button(action: action){
             Circle()
-                .fill(Color("PrimaryColor"))
+                .fill(Color("AccentColor"))
                 .frame(width: 53 , height: 53)
             
             //HERE IS THE AVATAR
