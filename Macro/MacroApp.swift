@@ -16,7 +16,7 @@ struct MacroApp: App {
         WindowGroup {
             
             NavigationStack {
-                AddNameView()
+                SignInWithAppleView()
             }
         }
     }
