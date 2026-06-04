@@ -66,7 +66,7 @@ struct SignInView: View {
           }
         }
       }
-      .fixedSize()
+//      .fixedSize()
     }
 }
 #Preview {
