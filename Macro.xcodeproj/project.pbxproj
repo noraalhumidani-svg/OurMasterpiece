@@ -40,9 +40,22 @@
 		BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		BFDEB7612FD1607600641E58 /* Exceptions for "Macro" folder in "Macro" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 813B16122FB1B50C00BE82DF /* Macro */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		813B16152FB1B50C00BE82DF /* Macro */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				BFDEB7612FD1607600641E58 /* Exceptions for "Macro" folder in "Macro" target */,
+			);
 			path = Macro;
 			sourceTree = "<group>";
 		};
@@ -298,6 +311,7 @@
 /* Begin XCBuildConfiguration section */
 		813B16322FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -362,6 +376,7 @@
 		};
 		813B16332FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -419,6 +434,7 @@
 		};
 		813B16352FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -428,6 +444,7 @@
 				DEVELOPMENT_TEAM = 2MB3ZH2PFV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Macro/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -452,6 +469,7 @@
 		};
 		813B16362FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -461,6 +479,7 @@
 				DEVELOPMENT_TEAM = 2MB3ZH2PFV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Macro/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -485,6 +504,7 @@
 		};
 		813B16382FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -507,6 +527,7 @@
 		};
 		813B16392FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -529,6 +550,7 @@
 		};
 		813B163B2FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -549,6 +571,7 @@
 		};
 		813B163C2FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
