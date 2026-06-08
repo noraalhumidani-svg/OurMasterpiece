@@ -2,6 +2,21 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>thmanyahserifdisplay-Black.otf</string>
+		<string>thmanyahserifdisplay-Regular.otf</string>
+		<string>thmanyahserifdisplay-Medium.otf</string>
+		<string>thmanyahserifdisplay-Light.otf
+</string>
+		<string>thmanyahserifdisplay-Bold.otf
+</string>
+		<string>thmanyahseriftext-Black.otf</string>
+		<string>thmanyahseriftext-Bold.otf</string>
+		<string>thmanyahseriftext-Light.otf</string>
+		<string>thmanyahseriftext-Medium.otf</string>
+		<string>thmanyahseriftext-Regular.otf</string>
+	</array>
 	<key>DATABASE_KEY</key>
 	<string>$(DATABASE_KEY)</string>
 	<key>DATABASE_URL</key>
