@@ -13,7 +13,7 @@
 		813B17F22FBDAF4E00BE82DF /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F12FBDAF4E00BE82DF /* Realtime */; };
 		813B17F42FBDAF5200BE82DF /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F32FBDAF5200BE82DF /* Storage */; };
 		813B17F62FBDAF5500BE82DF /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F52FBDAF5500BE82DF /* Supabase */; };
-		BFDEB75F2FD15E0200641E58 /* Secrets.xcconfig in Sources */ = {isa = PBXBuildFile; fileRef = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */; };
+		BFDEBBEE2FD80CC000641E58 /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -37,7 +37,7 @@
 		813B16132FB1B50C00BE82DF /* Macro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Macro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		813B16202FB1B50D00BE82DF /* MacroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		813B162A2FB1B50D00BE82DF /* MacroUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacroUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -100,11 +100,11 @@
 		813B160A2FB1B50C00BE82DF = {
 			isa = PBXGroup;
 			children = (
-				BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */,
 				813B16152FB1B50C00BE82DF /* Macro */,
 				813B162D2FB1B50D00BE82DF /* MacroUITests */,
 				813B17EA2FBDAF3E00BE82DF /* Frameworks */,
 				813B16142FB1B50C00BE82DF /* Products */,
+				BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */,
 			);
 			sourceTree = "<group>";
 		};
@@ -251,6 +251,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BFDEBBEE2FD80CC000641E58 /* Secrets.xcconfig in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -275,7 +276,6 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BFDEB75F2FD15E0200641E58 /* Secrets.xcconfig in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -311,7 +311,7 @@
 /* Begin XCBuildConfiguration section */
 		813B16322FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -376,7 +376,7 @@
 		};
 		813B16332FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
@@ -434,7 +434,7 @@
 		};
 		813B16352FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -469,7 +469,7 @@
 		};
 		813B16362FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -504,7 +504,7 @@
 		};
 		813B16382FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -527,7 +527,7 @@
 		};
 		813B16392FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -550,7 +550,7 @@
 		};
 		813B163B2FB1B50D00BE82DF /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -571,7 +571,7 @@
 		};
 		813B163C2FB1B50D00BE82DF /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = BFDEB75E2FD15E0000641E58 /* Secrets.xcconfig */;
+			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -600,7 +600,7 @@
 				813B16332FB1B50D00BE82DF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		813B16342FB1B50D00BE82DF /* Build configuration list for PBXNativeTarget "Macro" */ = {
 			isa = XCConfigurationList;
@@ -609,7 +609,7 @@
 				813B16362FB1B50D00BE82DF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		813B16372FB1B50D00BE82DF /* Build configuration list for PBXNativeTarget "MacroTests" */ = {
 			isa = XCConfigurationList;
@@ -618,7 +618,7 @@
 				813B16392FB1B50D00BE82DF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 		813B163A2FB1B50D00BE82DF /* Build configuration list for PBXNativeTarget "MacroUITests" */ = {
 			isa = XCConfigurationList;
@@ -627,7 +627,7 @@
 				813B163C2FB1B50D00BE82DF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
+			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
 
