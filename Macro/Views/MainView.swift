@@ -2,6 +2,9 @@ import SwiftUI
 import MapKit
 
 struct MainView: View {
+    
+    @StateObject private var friendshipVM = FriendshipViewModel()
+
     @State private var showFriends = false
     @State private var showLeaderboard = false
     @State private var showAddPost = false
@@ -87,7 +90,7 @@ struct MainView: View {
                 .padding(.bottom, 35)
         
             } .sheet(isPresented: $showFriends) {
-                FriendsSheetView()
+                FriendsSheetView() .environmentObject(friendshipVM)
             }
             .navigationDestination(isPresented: $showLeaderboard) {
                 LeaderBoardView()

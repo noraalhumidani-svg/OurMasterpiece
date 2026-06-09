@@ -8,15 +8,15 @@
 import SwiftUI
 @main
 struct MacroApp: App {
-    init() {
-        print(Bundle.main.object(forInfoDictionaryKey: "DATABASE_URL") ?? "missing")
-        print(Bundle.main.object(forInfoDictionaryKey: "DATABASE_KEY") ?? "missing")
-    }
+//    init() {
+//        print(Bundle.main.object(forInfoDictionaryKey: "DATABASE_URL") ?? "missing")
+//        print(Bundle.main.object(forInfoDictionaryKey: "DATABASE_KEY") ?? "missing")
+//    }
     var body: some Scene {
         WindowGroup {
             
             NavigationStack {
-                SignInWithAppleView()
+                FriendsSheetView()
             }
         }
     }

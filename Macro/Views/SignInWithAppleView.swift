@@ -34,7 +34,8 @@ struct SignInWithAppleView: View {
                 SignInWithAppleButton { request in
                     request.requestedScopes = [.email, .fullName]
                 } onCompletion: { result in
-                    Task { await handleSignIn(result: result) }
+                    Task { await handleSignIn(result: result);
+                    print(token)}
                 }
                 .frame(height: 50)
                 .padding(.horizontal, 40)

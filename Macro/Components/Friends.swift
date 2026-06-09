@@ -12,7 +12,7 @@ struct FriendRow: View {
     let name: String
     let isFriend: Bool
     let onAccept: () -> Void
-    let onDecline: () -> Void
+    
     let onDelete: () -> Void
 
     var body: some View {
@@ -45,7 +45,7 @@ struct FriendRow: View {
             }
 
             Button {
-                onDecline()
+                onDelete()
             } label: {
                 Image(systemName: "xmark")
                     .foregroundColor(.white)
@@ -61,7 +61,7 @@ struct FriendRow: View {
         name: "Name",
         isFriend: false,
         onAccept: {},
-        onDecline: {},
+        
         onDelete: {}
     )
     .background(Color.black)
