@@ -43,7 +43,18 @@ struct OnboardingPageView: View {
                             .frame(maxWidth: .infinity, alignment: .trailing)
                             .padding(.trailing, 100)
                             .padding(.top, 35)
-                        
+
+                    } else if page.subtitle.contains("|") {
+                        VStack(alignment: .leading, spacing: 8) {
+                            ForEach(page.subtitle.split(separator: "|").map(String.init), id: \.self) { line in
+                                Text(line)
+                                    .font(subtitleFont)
+                                    .foregroundColor(.white)
+                                    .multilineTextAlignment(subtitleTextAlignment)
+                                    .frame(maxWidth: .infinity, alignment: subtitleFrameAlignment)
+                            }
+                        }
+                        .padding(.top, 35)
                     } else {
                         Text(page.subtitle)
                             .font(subtitleFont)
@@ -84,6 +95,9 @@ struct OnboardingPageView: View {
 
     private var subtitleSize: CGFloat {
         if page.imageName == "plant_character" { return 40 }
+        if page.imageName == "oud" { return 36 }
+        if page.imageName == "bottle_character" { return 32 }
+        if page.imageName == "coffee_pot" { return 40 }
         return page.imageAlignment == .center ? 35 : 32
     }
 
@@ -112,7 +126,7 @@ struct OnboardingPageView: View {
             Text(page.isLast ? "ابدأ" : "التالي")
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundColor(.white)
-                .frame(width: 100, height: 44)
+                .frame(width: page.isLast ? 205 : 100, height: 44)
                 .background(Color(red: 236/255, green: 99/255, blue: 44/255))
                 .clipShape(Capsule())
                 .glassEffect()
@@ -121,11 +135,17 @@ struct OnboardingPageView: View {
 
     private var imageWidth: CGFloat {
         if page.imageName == "plant_character" { return 497 }
+        if page.imageName == "oud" { return 286 }
+        if page.imageName == "bottle_character" { return 257 }
+        if page.imageName == "coffee_pot" { return 420 }
         return page.imageAlignment == .center ? 520 : 510
     }
 
     private var imageHeight: CGFloat {
         if page.imageName == "plant_character" { return 502 }
+        if page.imageName == "oud" { return 409 }
+        if page.imageName == "bottle_character" { return 288 }
+        if page.imageName == "coffee_pot" { return 420 }
         return page.imageAlignment == .center ? 520 : 510
     }
 
@@ -147,6 +167,9 @@ struct OnboardingPageView: View {
 
     private var horizontalPaddingValue: CGFloat {
         if page.imageName == "plant_character" { return -243 }
+        if page.imageName == "oud" { return -40 }
+        if page.imageName == "bottle_character" { return -50 }
+        if page.imageName == "coffee_pot" { return -70 }
         return page.imageAlignment == .center ? 0 : -260
     }
 }
