@@ -14,9 +14,21 @@ struct MacroApp: App {
     }
     var body: some Scene {
         WindowGroup {
-            
-            NavigationStack {
-                FriendsSheetView()
+            RootView()
+        }
+    }
+}
+
+struct RootView: View {
+    @State private var showSignIn = false
+
+    var body: some View {
+        NavigationStack {
+            OnboardingView {
+                showSignIn = true
+            }
+            .navigationDestination(isPresented: $showSignIn) {
+                SignInWithAppleView()
             }
         }
     }
