@@ -44,7 +44,7 @@ struct userProfile: View {
                 VStack(spacing: 2) {
                     HStack(spacing: 8) {
                         if isEditing {
-                            TextField("Name", text: $name)
+                            TextField("Name", text: $vm.displayName)
                                 .font(.appTitle2.bold())
                                 .multilineTextAlignment(.center)
                                 .onSubmit {
@@ -52,7 +52,7 @@ struct userProfile: View {
                                     Task { await vm.saveName() }
                                 }
                         } else {
-                            Text(name).font(.appTitle2.bold())
+                            Text(vm.displayName).font(.appTitle2.bold())
                         }
                         Button { isEditing.toggle() } label: {
                             Image(systemName: "pencil").foregroundStyle(.gray)

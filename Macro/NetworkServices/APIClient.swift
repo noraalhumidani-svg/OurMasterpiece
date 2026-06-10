@@ -56,7 +56,7 @@ class APIClient {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         if endpoint.requiresAuth {
-             let token = "eyJhbGciOiJFUzI1NiIsImtpZCI6IjRiNDJlNDVmLTZiNzQtNGEyMy1iMTM0LWUzMDRmZjlhNjUyNSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL2pmZGZ5b2VsbG1nY3h5Z3Zja2x6LnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiI1NTliYWFiYi1mNTFhLTQ2NjUtODE2NC04ZWZjNjI5ZjlhZDAiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzgwOTkwNTY5LCJpYXQiOjE3ODA5ODY5NjksImVtYWlsIjoibGluZGFtYWswMUBpY2xvdWQuY29tIiwicGhvbmUiOiIiLCJhcHBfbWV0YWRhdGEiOnsicHJvdmlkZXIiOiJhcHBsZSIsInByb3ZpZGVycyI6WyJhcHBsZSJdfSwidXNlcl9tZXRhZGF0YSI6eyJjdXN0b21fY2xhaW1zIjp7ImF1dGhfdGltZSI6MTc4MDk4Njk2NH0sImVtYWlsIjoibGluZGFtYWswMUBpY2xvdWQuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImZhbWlseV9uYW1lIjoiIiwiZnVsbF9uYW1lIjoiIiwiZ2l2ZW5fbmFtZSI6IiIsImlzcyI6Imh0dHBzOi8vYXBwbGVpZC5hcHBsZS5jb20iLCJwaG9uZV92ZXJpZmllZCI6ZmFsc2UsInByb3ZpZGVyX2lkIjoiMDAwOTI3LmI5NmIwM2NjNTljOTRiYjRhODgwY2U1ZjgxYjZkMzU4LjA3MDkiLCJzdWIiOiIwMDA5MjcuYjk2YjAzY2M1OWM5NGJiNGE4ODBjZTVmODFiNmQzNTguMDcwOSJ9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6Im9hdXRoIiwidGltZXN0YW1wIjoxNzgwOTg2OTY5fV0sInNlc3Npb25faWQiOiJjNzcxYWJjYS05M2I2LTRjZjktYmMzYS0xZTkzMzkzNGFkMDEiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.CwaAm-Rr1m9rcTydUj7oQCu6a4OhwMZlLNNVQkXln58ABl2nfXA7rlcyHJ8gPIKgnqMRWKp-pkuXq4WD1H20FQ"
+             let token = accessToken
 //            else { throw APIError.unauthorized }
             req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
