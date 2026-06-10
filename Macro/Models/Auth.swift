@@ -7,7 +7,6 @@
 
 import Foundation
 // ── Auth ──────────────────────────────────────────────────────────────────────
-
 struct AuthResponse: Codable {
     let accessToken  : String
     let refreshToken : String
@@ -19,12 +18,10 @@ struct AuthResponse: Codable {
         case refreshToken = "refresh_token"
     }
 }
-
 struct AuthUser: Codable {
     let id    : String
     let email : String?
 }
-
 struct RegisterProfileResponse: Codable {
     let profile: Profile
 }

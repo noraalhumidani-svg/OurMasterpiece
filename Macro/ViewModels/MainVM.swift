@@ -10,52 +10,87 @@ import CoreLocation
 import Combine
 import Supabase
 @MainActor
-class MainVM: ObservableObject {
+class MainVM: NSObject, ObservableObject {
     @Published var spots: [Spot] = []
     @Published var selectedSpot: Spot? = nil
     @Published var currentUserId: String = ""
     @Published var isLoading = false
+    @Published var currentLocation: CLLocation? = nil
+    
     private let locationManager = CLLocationManager()
+    
+    override init() {
+        super.init()
+        setupLocationManager()
+    }
+    
+    private func setupLocationManager() {
+        locationManager.delegate = self
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest
+        locationManager.requestWhenInUseAuthorization()
+    }
     // On Appear
-        func onAppear() async {
-            requestLocation()
-            await getCurrentUser()
-            await fetchNearbySpots()
-        }
+    func onAppear() async {
+        await getCurrentUser()
+        requestLocation()
+        await fetchNearbySpots()
+    }
 
-        //Get current user
-        func getCurrentUser() async {
-            let user = try? await AuthService.shared.supabase.auth.currentUser
-            currentUserId = user?.id.uuidString ?? ""
-        }
+    //Get current user
+    func getCurrentUser() async {
+        let user = try? await AuthService.shared.supabase.auth.currentUser
+        currentUserId = user?.id.uuidString ?? ""
+    }
 
-        // Fetch nearby spots
-        func fetchNearbySpots() async {
-            isLoading = true
-            do {
-                let lat = locationManager.location?.coordinate.latitude  ?? 24.7136
-                let lng = locationManager.location?.coordinate.longitude ?? 46.6753
-                spots = try await SpotService.shared.getNearbySpots(lat: lat, lng: lng)
-            } catch {
-                print(error.localizedDescription)
-            }
-            isLoading = false
+    // Fetch nearby spots
+    func fetchNearbySpots() async {
+        isLoading = true
+        do {
+            let lat = currentLocation?.coordinate.latitude  ?? 24.7136
+            let lng = currentLocation?.coordinate.longitude ?? 46.6753
+            spots = try await SpotService.shared.getNearbySpots(lat: lat, lng: lng)
+        } catch {
+            print("Error fetching spots: \(error.localizedDescription)")
         }
-        func refresh() async {
-            await fetchNearbySpots()
-        }
+        isLoading = false
+    }
+    
+    func refresh() async {
+        await fetchNearbySpots()
+    }
+    
     func requestLocation() {
         locationManager.requestWhenInUseAuthorization()
         locationManager.startUpdatingLocation()
     }
-    
-    
-    
-    //leaderboard
-    
-    
-    //friends
-    
-    
-    
 }
+
+// MARK: - CLLocationManagerDelegate
+extension MainVM: CLLocationManagerDelegate {
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        currentLocation = locations.last
+        // Stop updating after we get the location to save battery
+        manager.stopUpdatingLocation()
+    }
+    
+    func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
+        print("Failed to get location: \(error.localizedDescription)")
+    }
+    
+    func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        switch manager.authorizationStatus {
+        case .authorizedWhenInUse, .authorizedAlways:
+            manager.startUpdatingLocation()
+        case .denied, .restricted:
+            print("Location access denied")
+        case .notDetermined:
+            manager.requestWhenInUseAuthorization()
+        @unknown default:
+            break
+        }
+    }
+}
+    
+    
+    
+

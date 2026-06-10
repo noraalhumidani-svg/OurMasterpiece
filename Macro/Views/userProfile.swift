@@ -80,6 +80,6 @@ struct userProfile: View {
             }
         }
         //.navigationBarHidden(true)
-        .task { await vm.loadprofile() }
+        .task { await vm.loadProfile() }
     }
 }

@@ -39,13 +39,13 @@ struct MainView: View {
                     //not set yet
                     FriendsDisplayButton(friendsCount: 5, action: { showFriends = true })
                     Spacer()
-                    ZStack {
-                        CircularGlassButtonComponent()
-                        Image(systemName: "star.fill")
-                            .foregroundColor(.black)
-                            .font(.appTitle2)
-                            .onTapGesture { showLeaderboard = true }
-                    }
+//                    ZStack {
+//                        CircularGlassButtonComponent()
+//                        Image(systemName: "star.fill")
+//                            .foregroundColor(.black)
+//                            .font(.appTitle2)
+//                            .onTapGesture { showLeaderboard = true }
+//                    }
                 }
                 .padding(.horizontal)
                 .padding(.top, -40)
@@ -65,7 +65,7 @@ struct MainView: View {
                 .padding(.trailing, 27)
                 .padding(.bottom, 35)
             }
-            .sheet(isPresented: $showFriends) { FriendsSheetView() }
+//            .sheet(isPresented: $showFriends) { FriendsSheetView() }
             .sheet(isPresented: $showSpotDetails) {
                 if let spot = vm.selectedSpot {
                     //SpotDetailsView(spot: spot)
@@ -78,6 +78,14 @@ struct MainView: View {
         .task { await vm.onAppear() }
         .onChange(of: showAddPost) { _, isShowing in
             if !isShowing { Task { await vm.refresh() } }
+        }
+        .onChange(of: vm.currentLocation) { _, location in
+            if let location = location {
+                position = .region(MKCoordinateRegion(
+                    center: location.coordinate,
+                    span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
+                ))
+            }
         }
     }
 }

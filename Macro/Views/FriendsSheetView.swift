@@ -58,8 +58,8 @@ struct FriendsSheetView: View {
                         
                  }
              }
-
-                SocialMediaComponent()
+//
+//                SocialMediaComponent()
                 VStack(spacing: 8) {
 
                     

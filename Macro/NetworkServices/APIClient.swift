@@ -56,8 +56,7 @@ class APIClient {
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
 
         if endpoint.requiresAuth {
-             let token = accessToken
-//            else { throw APIError.unauthorized }
+            guard let token = accessToken else { throw APIError.unauthorized }
             req.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         }
 

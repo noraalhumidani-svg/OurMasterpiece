@@ -46,6 +46,19 @@ struct SignInWithAppleView: View {
                     Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
                 }
                 .buttonStyle(.bordered)
+                
+                
+                NavigationLink(destination: AddNameView()) {
+                       Text("Next")
+                           .font(.headline)
+                           .foregroundStyle(.white)
+                           .frame(maxWidth: .infinity)
+                           .padding()
+                           .background(Color("PrimaryColor"))
+                           .cornerRadius(20)
+                   }
+                   .padding(.horizontal, 40)
+                
             }
 
             if loading { ProgressView() }
