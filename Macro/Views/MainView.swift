@@ -2,107 +2,83 @@ import SwiftUI
 import MapKit
 
 struct MainView: View {
-    
-    @StateObject private var friendshipVM = FriendshipViewModel()
-
+    @StateObject private var vm = MainVM()
     @State private var showFriends = false
     @State private var showLeaderboard = false
     @State private var showAddPost = false
     @State private var usersprofile = false
-    @State private var position: MapCameraPosition =
-        .region(
-            MKCoordinateRegion(
-                center: CLLocationCoordinate2D(latitude: 24.7136, longitude: 46.6753),
-                span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
-            )
+    @State private var showSpotDetails = false
+    @State private var position: MapCameraPosition = .region(
+        MKCoordinateRegion(
+            center: CLLocationCoordinate2D(latitude: 24.7136, longitude: 46.6753),
+            span: MKCoordinateSpan(latitudeDelta: 0.05, longitudeDelta: 0.05)
         )
+    )
 
     var body: some View {
         ZStack {
-            
-            //mockup for the pin for now
-            //will adjust lateer
             Map(position: $position) {
-                Annotation(
-                    "",
-                    coordinate: CLLocationCoordinate2D(
-                        latitude: 24.7136,
-                        longitude: 46.6753
-                    )
-                ) {
-                    SpotPin(isMyPin: true)
-                    SpotPin(isMyPin: false)
-
+                ForEach(vm.spots) { spot in
+                    Annotation("", coordinate: CLLocationCoordinate2D(
+                        latitude: spot.latitude,
+                        longitude: spot.longitude
+                    )) {
+                        SpotPin(isMyPin: true) {
+                            vm.selectedSpot = spot
+                            showSpotDetails = true
+                        }
+                    }
                 }
             }
             .ignoresSafeArea()
 
             VStack {
                 HStack {
-                    ProfileButton(){
-                        
-                        usersprofile = true
-                        
-                    }
+                    ProfileButton() { usersprofile = true }
                     Spacer()
-                    
-                    FriendsDisplayButton(friendsCount: 5, action: {
-                        showFriends = true
-                    })
-                    
+                    //not set yet
+                    FriendsDisplayButton(friendsCount: 5, action: { showFriends = true })
                     Spacer()
-                    
                     ZStack {
                         CircularGlassButtonComponent()
                         Image(systemName: "star.fill")
                             .foregroundColor(.black)
                             .font(.appTitle2)
-                            .onTapGesture {
-                                showLeaderboard = true
-                            }
+                            .onTapGesture { showLeaderboard = true }
                     }
-                   
-                }                          // ← HStack closes here
+                }
                 .padding(.horizontal)
-                .padding(.top)
-           
+                .padding(.top, -40)
 
                 Spacer()
-
 
                 HStack {
                     ZStack {
                         GlassButton()
                         Image(systemName: "plus")
                             .foregroundColor(.black)
-                            .onTapGesture {
-                                showAddPost = true
-                            }
-                            // i increased the size more than it is in figma , its 19 in figma
                             .font(.appTitle2)
-                            
-                           
+                            .onTapGesture { showAddPost = true }
                     }
-                   
                 }
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.trailing, 27)
                 .padding(.bottom, 35)
-        
-            } .sheet(isPresented: $showFriends) {
-                FriendsSheetView() .environmentObject(friendshipVM)
             }
-            .navigationDestination(isPresented: $showLeaderboard) {
-                LeaderBoardView()
+            .sheet(isPresented: $showFriends) { FriendsSheetView() }
+            .sheet(isPresented: $showSpotDetails) {
+                if let spot = vm.selectedSpot {
+                    //SpotDetailsView(spot: spot)
+                }
             }
-            .navigationDestination(isPresented: $showAddPost) {
-                AddSpotView()
-            }
-            .navigationDestination(isPresented: $usersprofile) {
-                userProfile()
-            }
+            .navigationDestination(isPresented: $showLeaderboard) { LeaderBoardView() }
+            .navigationDestination(isPresented: $showAddPost) { AddSpotView() }
+            .navigationDestination(isPresented: $usersprofile) { userProfile() }
         }
-        
+        .task { await vm.onAppear() }
+        .onChange(of: showAddPost) { _, isShowing in
+            if !isShowing { Task { await vm.refresh() } }
+        }
     }
 }
 
