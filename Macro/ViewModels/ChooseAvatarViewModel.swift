@@ -17,7 +17,7 @@ class ChooseAvatarViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String?
     
-    private let baseURL = "https://jfdfyoellmgcxygvcklz.supabase.co/storage/v1/object/public/avatars"
+    private let baseURL = "https://jfdfyoellmgcxygvcklz.supabase.co/storage/v1/object/public/avatars" // please use the connection like other vms
     
     // ── Load Avatars ──────────────────────────────────────────────────────
     func loadAvatars() {

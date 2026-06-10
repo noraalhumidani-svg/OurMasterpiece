@@ -1,59 +1,70 @@
-//
-//  userProfileVM.swift
-//  Macro
-//
-//  Created by Nora Abdullah Alhumaydani on 21/12/1447 AH.
-//
 import Foundation
 import Combine
-import Supabase
+
 @MainActor
-class userProfileVM : ObservableObject {
-    @Published var displayName  = ""
-    @Published var username     = ""
-    @Published var avatarUrl    : String? = nil
-    @Published var spotsCount   = 0
+class userProfileVM: ObservableObject {
+    @Published var displayName = ""
+    @Published var username = ""
+    @Published var avatarUrl: String? = nil
+    @Published var spotsCount = 0
     @Published var friendsCount = 0
-    @Published var isLoading    = false
-    @Published var error        : String? = nil
+    @Published var isLoading = false
+    @Published var error: String? = nil
     
-    func loadProfile() async {
-        isLoading = true
-        do {
-            // Refresh session if needed before making API call
-            try await AuthService.shared.refreshSessionIfNeeded()
-            
-            let response     = try await ProfileService.shared.getProfile()
-            displayName      = response.profile.displayName ?? ""
-            username         = response.profile.username
-            avatarUrl        = response.profile.avatarUrl
-            spotsCount       = response.spotsCount
-            friendsCount     = response.friendsCount
-        } catch {
-            self.error = error.localizedDescription
-        }
-        isLoading = false
-    }
-    func saveName() async {
-        do {
-            // Refresh session if needed before making database call
-            try await AuthService.shared.refreshSessionIfNeeded()
-            
-            let user = try await AuthService.shared.supabase.auth.currentUser
-            guard let id = user?.id else { return }
-            try await AuthService.shared.supabase
-                .from("profiles")
-                .update(["display_name": displayName])
-                .eq("id", value: id.uuidString)
-                .execute()
-        } catch {
-            self.error = error.localizedDescription
-        }
+    private let profileManager = ProfileManager.shared
+    private var cancellables = Set<AnyCancellable>()
+    
+    init() {
+        setupBindings()
     }
     
+    /// Set up bindings to ProfileManager to automatically sync data
+    private func setupBindings() {
+        // Listen to ProfileManager changes and update local published properties
+        profileManager.$currentProfile
+            .map { $0?.profile.displayName ?? $0?.profile.username ?? "" }
+            .assign(to: &$displayName)
+        
+        profileManager.$currentProfile
+            .map { $0?.profile.username ?? "" }
+            .assign(to: &$username)
+        
+        profileManager.$currentProfile
+            .map { $0?.profile.avatarUrl }
+            .assign(to: &$avatarUrl)
+        
+        profileManager.$currentProfile
+            .map { $0?.spotsCount ?? 0 }
+            .assign(to: &$spotsCount)
+        
+        profileManager.$currentProfile
+            .map { $0?.friendsCount ?? 0 }
+            .assign(to: &$friendsCount)
+        
+        profileManager.$isLoading
+            .assign(to: &$isLoading)
+        
+        profileManager.$error
+            .assign(to: &$error)
+    }
     
+    /// Load profile data only if not already loaded
+    func loadProfileIfNeeded() async {
+        await profileManager.loadProfileIfNeeded()
+    }
     
+    /// Force refresh profile data
+    func refreshProfile() async {
+        await profileManager.refreshProfile()
+    }
     
+    /// Update display name
+    func updateDisplayName(_ newName: String) async {
+        await profileManager.updateDisplayName(newName)
+    }
     
-    
+    /// Update avatar
+    func updateAvatar(_ avatarURL: String) async {
+        await profileManager.updateAvatar(avatarURL)
+    }
 }

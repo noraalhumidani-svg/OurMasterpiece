@@ -21,7 +21,7 @@ struct CurveShape: Shape {
         return path
     }
 }
-struct userProfile: View {
+struct UserProfile: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var vm = userProfileVM()
     @State private var isEditing = false
@@ -35,7 +35,7 @@ struct userProfile: View {
                         .frame(height: 220)
                         .clipShape(CurveShape())
                         .ignoresSafeArea(edges: .top)
-                    ProfileButton()
+                    ProfileButton(avatarURL: vm.avatarUrl) { }
                         .frame(width: 50, height: 50)
                         .scaleEffect(3)
                         .offset(y: 33)
@@ -49,7 +49,7 @@ struct userProfile: View {
                                 .multilineTextAlignment(.center)
                                 .onSubmit {
                                     isEditing = false
-                                    Task { await vm.saveName() }
+                                    Task { await vm.updateDisplayName(vm.displayName) }
                                 }
                         } else {
                             Text(vm.displayName).font(.appTitle2.bold())
@@ -80,6 +80,6 @@ struct userProfile: View {
             }
         }
         //.navigationBarHidden(true)
-        .task { await vm.loadProfile() }
+        .task { await vm.loadProfileIfNeeded() }
     }
 }

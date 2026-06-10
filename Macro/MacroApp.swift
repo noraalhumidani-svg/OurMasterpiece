@@ -20,17 +20,42 @@ struct MacroApp: App {
 }
 
 struct RootView: View {
-    @State private var showSignIn = false
+    @StateObject private var flowManager = AppFlowManager()
 
     var body: some View {
         NavigationStack {
-            OnboardingView {
-                showSignIn = true
-            }
-            .navigationDestination(isPresented: $showSignIn) {
-                SignInWithAppleView()
+            Group {
+                switch flowManager.currentFlow {
+                case .loading:
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.black)
+                        
+                case .onboarding:
+                    OnboardingView {
+                        flowManager.completeOnboarding()
+                    }
+                    
+                case .signIn:
+                    SignInWithAppleView(flowManager: flowManager)
+                    
+                case .chooseAvatar:
+                    ChooseAvatarView { avatarURL in
+                        flowManager.completeAvatarSelection(avatarURL: avatarURL)
+                    }
+                    
+                case .addName:
+                    AddNameView(
+                        avatarURL: flowManager.selectedAvatarURL,
+                        flowManager: flowManager
+                    )
+                    
+                case .main:
+                    MainView()
+                }
             }
         }
+        .environmentObject(flowManager)
     }
 }
 

@@ -52,4 +52,26 @@ class AuthService {
         let session = try await supabase.auth.session
         APIClient.shared.accessToken = session.accessToken
     }
+    
+    // ── Session Management ────────────────────────────────────────────────────
+    
+    /// Check if user is currently authenticated
+    func isAuthenticated() async -> Bool {
+        do {
+            _ = try await supabase.auth.session
+            return true
+        } catch {
+            return false
+        }
+    }
+    
+    /// Get current session if available
+    func getCurrentSession() async throws -> Session {
+        return try await supabase.auth.session
+    }
+    
+    /// Get current user if available
+    func getCurrentUser() async throws -> User {
+        return try await supabase.auth.currentUser!
+    }
 }

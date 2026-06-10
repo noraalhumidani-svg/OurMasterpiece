@@ -11,13 +11,13 @@ import SwiftUI
 struct ProfileInfoSection: View {
     var placeName: String = "Place Name"
     var username: String = "USERNAME"
-    var imageName: String? = nil
+    var imageName: String
     var action: () -> Void = {}
     
     var body: some View {
         
         HStack{
-            ProfileButton(imageName: imageName)
+//            ProfileButton(imageName: imageName)
             
             
             VStack(alignment: .leading,spacing: 2){
@@ -33,6 +33,6 @@ struct ProfileInfoSection: View {
         
     }
 }
-#Preview {
-    ProfileInfoSection()
-}
+//#Preview {
+//    ProfileInfoSection()
+//}

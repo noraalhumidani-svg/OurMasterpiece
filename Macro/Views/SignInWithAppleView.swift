@@ -5,9 +5,9 @@
 import SwiftUI
 import AuthenticationServices
 internal import Auth
-import Supabase
 
 struct SignInWithAppleView: View {
+    let flowManager: AppFlowManager
 
     @State private var status  = "خريطتك الحالية"
     @State private var token   = ""
@@ -33,8 +33,9 @@ struct SignInWithAppleView: View {
                 SignInWithAppleButton { request in
                     request.requestedScopes = [.email, .fullName]
                 } onCompletion: { result in
-                    Task { await handleSignIn(result: result);
-                    print(token)}
+                    Task { 
+                        await handleSignIn(result: result)
+                    }
                 }
                 .frame(height: 50)
                 .padding(.horizontal, 40)
@@ -47,18 +48,18 @@ struct SignInWithAppleView: View {
                 }
                 .buttonStyle(.bordered)
                 
-                
-                NavigationLink(destination: AddNameView()) {
-                       Text("Next")
-                           .font(.headline)
-                           .foregroundStyle(.white)
-                           .frame(maxWidth: .infinity)
-                           .padding()
-                           .background(Color("PrimaryColor"))
-                           .cornerRadius(20)
-                   }
-                   .padding(.horizontal, 40)
-                
+                Button {
+                    flowManager.completeSignIn()
+                } label: {
+                    Text("Next")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding()
+                        .background(Color("PrimaryColor"))
+                        .cornerRadius(20)
+                }
+                .padding(.horizontal, 40)
             }
 
             if loading { ProgressView() }
@@ -129,8 +130,8 @@ struct SignInWithAppleView: View {
             // 1. Sign in via AuthService (links Apple → Supabase → profiles trigger)
             try await AuthService.shared.signIn(credential: credential)
 
-            // 2. Grab the token
-            let session = try await AuthService.shared.supabase.auth.session
+            // 2. Get the session through AuthService
+            let session = try await AuthService.shared.getCurrentSession()
             token  = session.accessToken
             status = "Signed in ✓"
 
@@ -165,6 +166,8 @@ struct SignInWithAppleView: View {
             token   = ""
             profile = ""
             status  = "Signed out"
+            ProfileManager.shared.signOut()
+            flowManager.signOut()
         } catch {
             self.error = error.localizedDescription
         }

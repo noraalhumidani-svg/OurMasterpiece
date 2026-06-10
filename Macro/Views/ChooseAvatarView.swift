@@ -22,18 +22,11 @@ struct ChooseAvatarView: View {
                 
                 // ── Top Bar ───────────────────────────────────────────────
                 HStack {
-                    Button(action: {}) {
-                        Image(systemName: "chevron.left")
-                            .foregroundColor(.white)
-                            .padding(15)
-                            .background(Color.white.opacity(0.15))
-                            .clipShape(Circle())
-                    }
                     Spacer()
                     Button("Skip") {
-                        if let url = viewModel.selectedAvatarURL {
-                            onAvatarSelected(url)
-                        }
+                        // Use first avatar if none selected
+                        let defaultURL = viewModel.avatarURLs.first ?? ""
+                        onAvatarSelected(defaultURL)
                     }
                     .foregroundColor(.white)
                     

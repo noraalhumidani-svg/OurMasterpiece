@@ -1,12 +1,20 @@
 import SwiftUI
 
 struct AddNameView: View {
-    @StateObject var viewModel = AddNameVM()
+    let avatarURL: String
+    let flowManager: AppFlowManager
+    @StateObject var viewModel: AddNameVM
+    
+    init(avatarURL: String, flowManager: AppFlowManager) {
+        self.avatarURL = avatarURL
+        self.flowManager = flowManager
+        self._viewModel = StateObject(wrappedValue: AddNameVM(avatarURL: avatarURL, flowManager: flowManager))
+    }
     
     var body: some View {
         VStack(spacing: 16) {
             Spacer()
-            Avatar(imageUrl: "")
+            Avatar(imageUrl: avatarURL)
             // claude was here: connected to viewModel.name not local state
             GlassTextField(text: $viewModel.name, label: "Add your name", hint: "Your Name")
             Spacer()
@@ -25,15 +33,9 @@ struct AddNameView: View {
             Spacer()
         }
         .padding()
-        
-        .fullScreenCover(isPresented: $viewModel.isSuccess) {
-            NavigationStack {
-                MainView()
-            }
-        }
     }
 }
 
 #Preview {
-    AddNameView()
+    AddNameView(avatarURL: "https://example.com/avatar.png", flowManager: AppFlowManager())
 }

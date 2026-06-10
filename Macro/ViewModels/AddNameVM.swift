@@ -1,7 +1,5 @@
 import Foundation
 import Combine
-internal import Auth
-import Supabase
 
 @MainActor
 class AddNameVM: ObservableObject {
@@ -9,6 +7,14 @@ class AddNameVM: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var isSuccess: Bool = false
     @Published var errorMessage: String? = nil
+    
+    private let avatarURL: String
+    private let flowManager: AppFlowManager
+    
+    init(avatarURL: String, flowManager: AppFlowManager) {
+        self.avatarURL = avatarURL
+        self.flowManager = flowManager
+    }
 
     func saveName() async {
         guard !name.trimmingCharacters(in: .whitespaces).isEmpty else {
@@ -19,16 +25,14 @@ class AddNameVM: ObservableObject {
         isLoading = true
 
         do {
-            let user = try await AuthService.shared.supabase.auth.currentUser
-            guard let userId = user?.id else { return }
+            // Update the profile using ProfileService
+            try await ProfileService.shared.updateProfileInfo(
+                displayName: name.trimmingCharacters(in: .whitespaces),
+                avatarUrl: avatarURL
+            )
 
-            try await AuthService.shared.supabase
-                .from("profiles")
-                .update(["display_name": name])
-                .eq("id", value: userId.uuidString)
-                .execute()
-
-            isSuccess = true
+            flowManager.userName = name
+            flowManager.completeNameEntry()
         } catch {
             errorMessage = error.localizedDescription
         }

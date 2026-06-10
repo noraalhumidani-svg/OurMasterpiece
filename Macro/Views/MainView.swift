@@ -3,6 +3,7 @@ import MapKit
 
 struct MainView: View {
     @StateObject private var vm = MainVM()
+    @StateObject private var profileManager = ProfileManager.shared
     @State private var showFriends = false
     @State private var showLeaderboard = false
     @State private var showAddPost = false
@@ -34,7 +35,7 @@ struct MainView: View {
 
             VStack {
                 HStack {
-                    ProfileButton() { usersprofile = true }
+                    ProfileButton(avatarURL: profileManager.avatarURL) { usersprofile = true }
                     Spacer()
                     //not set yet
                     FriendsDisplayButton(friendsCount: 5, action: { showFriends = true })
@@ -68,14 +69,17 @@ struct MainView: View {
 //            .sheet(isPresented: $showFriends) { FriendsSheetView() }
             .sheet(isPresented: $showSpotDetails) {
                 if let spot = vm.selectedSpot {
-                    //SpotDetailsView(spot: spot)
+                    SpotDetailsView(spotId: spot.id)
                 }
             }
             .navigationDestination(isPresented: $showLeaderboard) { LeaderBoardView() }
             .navigationDestination(isPresented: $showAddPost) { AddSpotView() }
-            .navigationDestination(isPresented: $usersprofile) { userProfile() }
+            .navigationDestination(isPresented: $usersprofile) { UserProfile() }
         }
-        .task { await vm.onAppear() }
+        .task { 
+            await vm.onAppear() 
+            await profileManager.loadProfileIfNeeded()
+        }
         .onChange(of: showAddPost) { _, isShowing in
             if !isShowing { Task { await vm.refresh() } }
         }
