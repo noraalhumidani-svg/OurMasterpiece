@@ -36,7 +36,7 @@ struct SocialMediaComponent: View {
 
             Text("Find friends from other apps")
                 .foregroundColor(.white.opacity(0.30))
-                .font(.system(size: 14, weight: .medium))
+                .font(.appSubheadline)
 
             HStack() {
 

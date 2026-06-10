@@ -14,7 +14,7 @@ struct RankedAvatar: View {
             if isFirst {
                 Image(systemName: "crown.fill")
                     .foregroundStyle(Color(.systemYellow))
-                    .font(Font.largeTitle.bold())
+                    .font(.appLargeTitle.bold())
             }
 
             Avatar(imageUrl: user.imageUrl, size: size)
@@ -28,15 +28,15 @@ struct RankedAvatar: View {
                             
                             .frame(width: 30)
                         Text("\(rank)")
-                            .font(.caption.bold()  )
+                            .font(.appCaption).bold()
                             .foregroundStyle(Color(.systemBackground))
                     }
                     .offset(y: 15)
                 }
                 .padding(.bottom, 12)
 
-            Text(user.name).font(.headline)
-            Text("\(user.spotsPosted) Spots Posted").font(.caption)
+            Text(user.name).font(.appHeadline)
+            Text("\(user.spotsPosted) Spots Posted").font(.appCaption)
         }
     }
 }

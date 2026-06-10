@@ -15,10 +15,10 @@ struct FriendsDisplayButton:View {
         Button(action: action){
             HStack(spacing: 6){
                 Image(systemName: "person.2.fill")
-                    .font(.subheadline)
+                    .font(.appSubheadline)
                     .foregroundStyle(.black)
                 //will be adjusted later /(friendsCount)
-                Text(" 0 Friends").font(.subheadline)
+                Text(" 0 Friends").font(.appSubheadline)
                     .foregroundStyle(.black)
                     
             }

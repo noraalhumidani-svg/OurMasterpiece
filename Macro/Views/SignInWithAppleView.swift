@@ -9,7 +9,7 @@ import Supabase
 
 struct SignInWithAppleView: View {
 
-    @State private var status  = "Not signed in"
+    @State private var status  = "خريطتك الحالية"
     @State private var token   = ""
     @State private var profile = ""
     @State private var loading = false
@@ -17,14 +17,13 @@ struct SignInWithAppleView: View {
 
     var body: some View {
         VStack(spacing: 24) {
-
             // ── Status ────────────────────────────────────────────────────────
             VStack(spacing: 6) {
                 Image(systemName: token.isEmpty ? "person.slash" : "checkmark.seal.fill")
                     .font(.system(size: 40))
                     .foregroundStyle(.secondary )
                 Text(status)
-                    .font(.headline)
+                    .font(.appHeadline)
                     .multilineTextAlignment(.center)
             }
             .padding(.top, 40)
@@ -55,7 +54,7 @@ struct SignInWithAppleView: View {
             if !token.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Access Token", systemImage: "key.fill")
-                        .font(.caption).fontWeight(.semibold).foregroundStyle(.secondary)
+                        .font(.appCaption).fontWeight(.semibold).foregroundStyle(.secondary)
                     Text(String(token.prefix(60)) + "…")
                         .font(.system(.caption2, design: .monospaced))
                         .foregroundStyle(.primary)
@@ -67,7 +66,7 @@ struct SignInWithAppleView: View {
                         status = "Token copied ✓"
                     } label: {
                         Label("Copy Full Token", systemImage: "doc.on.doc")
-                            .font(.caption)
+                            .font(.appCaption)
                     }
                 }
                 .padding(.horizontal)
@@ -77,7 +76,7 @@ struct SignInWithAppleView: View {
             if !profile.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Profile Row in DB", systemImage: "person.text.rectangle")
-                        .font(.caption).fontWeight(.semibold).foregroundStyle(.secondary)
+                        .font(.appCaption).fontWeight(.semibold).foregroundStyle(.secondary)
                     Text(profile)
                         .font(.system(.caption2, design: .monospaced))
                         .padding(10)
@@ -90,7 +89,7 @@ struct SignInWithAppleView: View {
             // ── Error ─────────────────────────────────────────────────────────
             if !error.isEmpty {
                 Text(error)
-                    .font(.caption)
+                    .font(.appCaption)
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)

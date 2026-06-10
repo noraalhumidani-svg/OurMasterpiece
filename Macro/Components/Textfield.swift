@@ -32,7 +32,7 @@ struct GlassTextField: View {
         VStack(alignment: .leading, spacing: 6) {
             if let labelText = label {
                 Text(labelText)
-                    .font(.headline)
+                    .font(.appHeadline)
                     .padding(.leading, 4)
             }
 

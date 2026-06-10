@@ -9,7 +9,7 @@ struct TimelineBar: View {
         HStack(spacing: 0) {
             ForEach(tabbarItems.indices, id: \.self) { index in
                 Text(tabbarItems[index])
-                    .font(.subheadline)
+                    .font(.appSubheadline)
                     .frame(maxWidth: .infinity)        // ← even spacing
                     .padding(.vertical, 8)
                     .background {

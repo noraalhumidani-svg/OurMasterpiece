@@ -23,12 +23,12 @@ struct FriendRow: View {
                 .overlay(
                     Image(systemName: "triangle.fill")
                         .foregroundColor(.white)
-                        .font(.system(size: 18))
+                        .font(.appBody)
                 )//replace with avatar compnent
 
             Text(name)
                 .foregroundColor(.white)
-                .font(.caption)
+                .font(.appCaption)
 
             Spacer()
 
@@ -36,7 +36,7 @@ struct FriendRow: View {
                 Button("Accept") {
                     onAccept()
                 }
-                .font(.caption)
+                .font(.appCaption)
                 .foregroundColor(.white)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -49,7 +49,7 @@ struct FriendRow: View {
             } label: {
                 Image(systemName: "xmark")
                     .foregroundColor(.white)
-                    .font(.caption)
+                    .font(.appCaption)
             }
         }
         

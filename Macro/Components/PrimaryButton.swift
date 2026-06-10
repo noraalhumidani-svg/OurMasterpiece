@@ -9,7 +9,7 @@ struct PrimaryButton: View {
         Button(action:
             action) {
             Text(buttonLabel)
-                .frame(maxWidth: width ?? .infinity, maxHeight: 44)
+                .frame(maxWidth: width ?? .infinity, maxHeight: 44).font(.appBody)
         }
         .buttonStyle(.borderedProminent)
     }

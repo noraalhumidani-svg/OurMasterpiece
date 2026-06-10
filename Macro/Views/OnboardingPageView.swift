@@ -18,7 +18,7 @@ struct OnboardingPageView: View {
             VStack(alignment: .leading, spacing: 16) {
                 if page.imageAlignment == .center {
                     Text(page.title)
-                        .font(titleFont)
+                        .font(.appLargeTitle)
                         .foregroundColor(.accent)
                         .multilineTextAlignment(titleTextAlignment)
                         .frame(width: 348, height: 111, alignment: titleFrameAlignment)
@@ -26,7 +26,7 @@ struct OnboardingPageView: View {
                         .padding(.top)
                 } else {
                     Text(page.title)
-                        .font(titleFont)
+                        .font(.appLargeTitle)
                         .foregroundColor(.accent)
                         .multilineTextAlignment(titleTextAlignment)
                         .frame(maxWidth: .infinity, alignment: titleFrameAlignment)
@@ -37,8 +37,8 @@ struct OnboardingPageView: View {
                 if !page.subtitle.isEmpty {
                     if page.imageAlignment == .center {
                         Text(page.subtitle)
-                            .font(subtitleFont)
-                            .foregroundColor(.white)
+                            .font(. appBody)
+//                            .foregroundColor(.white)
 //                            .multilineTextAlignment(.trailing)
                             .frame(maxWidth: .infinity, alignment: .trailing)
                             .padding(.trailing, 100)
@@ -48,19 +48,20 @@ struct OnboardingPageView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             ForEach(page.subtitle.split(separator: "|").map(String.init), id: \.self) { line in
                                 Text(line)
-                                    .font(subtitleFont)
-                                    .foregroundColor(.white)
-                                    .multilineTextAlignment(subtitleTextAlignment)
-                                    .frame(maxWidth: .infinity, alignment: subtitleFrameAlignment)
+                                    .font(.appBody)
+//                                    .foregroundColor(.white)
+//                                    .multilineTextAlignment(subtitleTextAlignment)
+                                    .frame(maxWidth: .infinity, /*alignment: subtitleFrameAlignment*/
+                                    )
                             }
                         }
                         .padding(.top, 35)
                     } else {
                         Text(page.subtitle)
-                            .font(subtitleFont)
-                            .foregroundColor(.white)
+                            .font(.appBody)
+//                            .foregroundColor(.white)
                             .multilineTextAlignment(subtitleTextAlignment)
-                            .frame(maxWidth: .infinity, alignment: subtitleFrameAlignment)
+                            .frame(maxWidth: .infinity, /*alignment: subtitleFrameAlignment*/)
                             .padding(.top, 35)
                     }
                 }
@@ -84,14 +85,14 @@ struct OnboardingPageView: View {
     private var buttonBottomPadding: CGFloat {
         page.imageAlignment == .center ? 80 : 32
     }
-
-    private var titleFont: Font {
-        .custom("thmanyahseriftext-Black", size: page.titleSize)
-    }
-
-    private var subtitleFont: Font {
-        .custom("thmanyahserifdisplay-Medium", size: subtitleSize)
-    }
+//
+//    private var titleFont: Font {
+//        .custom("thmanyahseriftext-Black", size: page.titleSize)
+//    }
+//
+//    private var subtitleFont: Font {
+//        .custom("thmanyahserifdisplay-Medium", size: subtitleSize)
+//    }
 
     private var subtitleSize: CGFloat {
         if page.imageName == "plant_character" { return 40 }
@@ -114,17 +115,17 @@ struct OnboardingPageView: View {
         return page.imageAlignment == .center ? .center : .leading
     }
 
-    private var subtitleFrameAlignment: Alignment {
-        if page.imageName == "plant_character" { return .center }
-        return page.imageAlignment == .center ? .center : .leading
-    }
+//    private var subtitleFrameAlignment: Alignment {
+//        if page.imageName == "plant_character" { return .center }
+//        return page.imageAlignment == .center ? .center : .leading
+//    }
 
     private var nextButton: some View {
         Button {
             onAction()
         } label: {
             Text(page.isLast ? "ابدأ" : "التالي")
-                .font(.system(size: 15, weight: .semibold))
+                .font(.appSubheadline)
                 .foregroundColor(.white)
                 .frame(width: page.isLast ? 205 : 100, height: 44)
                 .background(Color(red: 236/255, green: 99/255, blue: 44/255))
@@ -176,7 +177,7 @@ struct OnboardingPageView: View {
 
 #Preview {
     ZStack {
-        Color.black.ignoresSafeArea()
+//        Color.black.ignoresSafeArea()
         OnboardingPageView(page: .all[1]) { }
     }
     .environment(\.layoutDirection, .rightToLeft)

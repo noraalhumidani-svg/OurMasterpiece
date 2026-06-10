@@ -23,11 +23,11 @@ struct ProfileInfoSection: View {
             VStack(alignment: .leading,spacing: 2){
                 
                 Text(placeName)
-                    .font(.headline)
-                    .foregroundStyle(.white)
+                    .font(.appHeadline)
+
                 Text(username)
-                    .font(.caption)
-                    .foregroundStyle(.white)
+                    .font(.appCaption)
+
             }
         }
         

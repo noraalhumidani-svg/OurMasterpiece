@@ -44,7 +44,7 @@ struct FriendsSheetView: View {
     
          VStack(spacing: 16)  {
              Text("\(friendshipVM.friendsCount) friends") // friends list lenght
-                 .font(.largeTitle).fontWeight(.bold)
+                 .font(.appLargeTitle).fontWeight(.bold)
              HStack{    GlassTextField(text: $searchQuery, hint: "Search a friend", type: .search)
                  ZStack {
                      GlassButton()
@@ -53,7 +53,7 @@ struct FriendsSheetView: View {
                          .onTapGesture {
                              showAddFriend = true
                          }
-                         .font(.system(size: 22, weight: .semibold))
+                         .font(.appTitle2)
                          
                         
                  }
@@ -71,7 +71,7 @@ struct FriendsSheetView: View {
 
                     if let error = friendshipVM.error {
                                        Text(error)
-                                           .font(.caption)
+                                           .font(.appCaption)
                                            .foregroundStyle(.red)
                                            .multilineTextAlignment(.center)
                                            .padding(.horizontal)
@@ -204,7 +204,7 @@ private struct SectionHeader: View {
     var body: some View {
         Text(title)
             .foregroundColor(.white.opacity(0.30))
-            .font(.system(size: 14, weight: .medium))
+            .font(.appSubheadline)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8)
     }
@@ -215,7 +215,7 @@ private struct EmptyStateText: View {
     var body: some View {
         Text(message)
             .foregroundColor(.secondary)
-            .font(.subheadline)
+            .font(.appSubheadline)
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.vertical, 12)
     }

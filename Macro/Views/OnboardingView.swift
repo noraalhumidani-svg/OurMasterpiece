@@ -45,7 +45,7 @@ struct OnboardingView: View {
             } label: {
                 Image(systemName: "chevron.left")
                     .foregroundColor(.white)
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.appCallout)
             }
 
             HStack(spacing: 4) {
@@ -58,7 +58,7 @@ struct OnboardingView: View {
 
             Button("Skip", action: onFinish)
                 .foregroundColor(.white)
-                .font(.system(size: 20))
+                .font(.appHeadline)
         }
         .environment(\.layoutDirection, .leftToRight)
         .padding(.horizontal, 20)

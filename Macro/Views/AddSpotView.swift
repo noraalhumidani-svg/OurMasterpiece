@@ -11,7 +11,7 @@ struct AddSpotView: View {
             GlassTextField(text: $placeDesc, hint: "Type what you think...", type: .multiline)
             Text("Share with")
                 .foregroundColor(.white.opacity(0.30))
-                .font(.system(size: 14, weight: .medium))
+                .font(.appSubheadline)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 8)
             ShareWith(users: [])

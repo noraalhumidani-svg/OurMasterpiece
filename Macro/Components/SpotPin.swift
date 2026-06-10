@@ -90,7 +90,7 @@ struct SpotPin: View {
                         } else {
                             Image(systemName: "person.fill")
                                 .foregroundStyle(isMyPin ? Color.white : Color.white)
-                                .font(.title)
+                                .font(.appTitle)
                         }
                     }
                 

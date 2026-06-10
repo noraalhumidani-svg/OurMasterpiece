@@ -46,23 +46,23 @@ struct userProfile: View {
                     HStack(spacing: 8) {
                         if isEditing {
                             TextField("Name", text: $name)
-                                .font(.title2.bold())
+                                .font(.appTitle2.bold())
                                 .multilineTextAlignment(.center)
                                 .onSubmit { isEditing = false }
                         } else {
-                            Text(name).font(.title2.bold())
+                            Text(name).font(.appTitle2.bold())
                         }
                         Button { isEditing.toggle() } label: {
                             Image(systemName: "pencil").foregroundStyle(.gray)
                         }
                     }
-                    Text("@USERNAME").font(.subheadline).foregroundStyle(.gray)
+                    Text("@USERNAME").font(.appSubheadline).foregroundStyle(.gray)
                 }
                 HStack(spacing: 40) {
                     ForEach([("10", "Spots"), ("8", "Friends"), ("3", "Badges")], id: \.0) { val, label in
                         VStack(spacing: 4) {
-                            Text(val).font(.title2.bold())
-                            Text(label).font(.caption).foregroundStyle(.gray)
+                            Text(val).font(.appTitle2.bold())
+                            Text(label).font(.appCaption).foregroundStyle(.gray)
                         }
                     }
                 }

@@ -11,7 +11,7 @@ struct VisitedBySection: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("   Visited by...")
                 .foregroundStyle(.white)
-                .font(.system(size: 20))
+                .font(.appTitle3)
                 .fontWeight(.semibold)
 
             

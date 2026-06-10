@@ -36,7 +36,7 @@ struct ShareWith: View {
                         }
                     
                     Text("All")
-                        .font(.caption2)
+                        .font(.appCaption2)
                 }
                 .frame(width: 50)
                 
@@ -59,7 +59,7 @@ struct ShareWith: View {
                             }
                         
                         Text(user.name)
-                            .font(.caption2)
+                            .font(.appCaption2)
                             .lineLimit(1)
                     }
                     .frame(width: 50)

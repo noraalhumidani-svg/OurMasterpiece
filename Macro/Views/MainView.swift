@@ -56,7 +56,7 @@ struct MainView: View {
                         CircularGlassButtonComponent()
                         Image(systemName: "star.fill")
                             .foregroundColor(.black)
-                            .font(.system(size: 22, weight: .semibold))
+                            .font(.appTitle2)
                             .onTapGesture {
                                 showLeaderboard = true
                             }
@@ -79,7 +79,7 @@ struct MainView: View {
                                 showAddPost = true
                             }
                             // i increased the size more than it is in figma , its 19 in figma
-                            .font(.system(size: 22, weight: .semibold))
+                            .font(.appTitle2)
                             
                            
                     }

@@ -12,7 +12,7 @@ struct RankedUserList: View {
 
                 HStack {
                     Text("\(index + 1)")
-                        .font(.headline)
+                        .font(.appHeadline)
 //                        .frame(width: 24)
 
                     Avatar(imageUrl: user.imageUrl, size: 50)
