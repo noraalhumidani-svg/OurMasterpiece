@@ -7,7 +7,7 @@
 import SwiftUI
 struct FriendsDisplayButton:View {
     
-    var friendsCount: Int = 0
+//    var friendsCount: Int = 0
     var action: () -> Void = {}
     
     var body: some View {
@@ -18,7 +18,7 @@ struct FriendsDisplayButton:View {
                     .font(.appSubheadline)
                     .foregroundStyle(.black)
                 //will be adjusted later /(friendsCount)
-                Text(" 0 Friends").font(.appSubheadline)
+                Text("Friends").font(.appSubheadline)
                     .foregroundStyle(.black)
                     
             }

@@ -28,6 +28,7 @@ enum APIConfig {
         // Profile
         case registerProfile
         case getProfile(userId: String?)
+        case updateProfile
         // Spots
         case addSpot
         case nearbySpots(lat: Double, lng: Double, radius: Double)
@@ -48,6 +49,7 @@ enum APIConfig {
             switch self {
             case .auth:                          return "auth"
             case .registerProfile:               return "register-profile"
+            case .updateProfile:                 return "update-profile"
             case .getProfile(let userId):
                 if let id = userId {             return "get-profile?user_id=\(id)" }
                 else {                           return "get-profile" }

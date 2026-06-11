@@ -1,70 +1,75 @@
+// UserProfileVM.swift
+
 import Foundation
 import Combine
 
 @MainActor
-class userProfileVM: ObservableObject {
-    @Published var displayName = ""
-    @Published var username = ""
-    @Published var avatarUrl: String? = nil
-    @Published var spotsCount = 0
-    @Published var friendsCount = 0
-    @Published var isLoading = false
-    @Published var error: String? = nil
-    
-    private let profileManager = ProfileManager.shared
+class UserProfileVM: ObservableObject {
+
+    @Published var displayName  : String  = ""
+    @Published var username     : String  = ""
+    @Published var avatarUrl    : String? = nil
+    @Published var spotsCount   : Int     = 0
+    @Published var friendsCount : Int     = 0
+    @Published var isLoading    : Bool    = false
+    @Published var error        : String? = nil
+
+    private let manager      = ProfileManager.shared
     private var cancellables = Set<AnyCancellable>()
-    
+
     init() {
         setupBindings()
     }
-    
-    /// Set up bindings to ProfileManager to automatically sync data
+
+    // ── Bindings — auto-sync from ProfileManager ──────────────────────────────
+
     private func setupBindings() {
-        // Listen to ProfileManager changes and update local published properties
-        profileManager.$currentProfile
+        manager.$currentProfile
             .map { $0?.profile.displayName ?? $0?.profile.username ?? "" }
             .assign(to: &$displayName)
-        
-        profileManager.$currentProfile
+
+        manager.$currentProfile
             .map { $0?.profile.username ?? "" }
             .assign(to: &$username)
-        
-        profileManager.$currentProfile
+
+        manager.$currentProfile
             .map { $0?.profile.avatarUrl }
             .assign(to: &$avatarUrl)
-        
-        profileManager.$currentProfile
+
+        manager.$currentProfile
             .map { $0?.spotsCount ?? 0 }
             .assign(to: &$spotsCount)
-        
-        profileManager.$currentProfile
+
+        manager.$currentProfile
             .map { $0?.friendsCount ?? 0 }
             .assign(to: &$friendsCount)
-        
-        profileManager.$isLoading
+
+        manager.$isLoading
             .assign(to: &$isLoading)
-        
-        profileManager.$error
+
+        manager.$error
             .assign(to: &$error)
     }
-    
-    /// Load profile data only if not already loaded
+
+    // ── Actions ───────────────────────────────────────────────────────────────
+
     func loadProfileIfNeeded() async {
-        await profileManager.loadProfileIfNeeded()
+        await manager.loadProfileIfNeeded()
     }
-    
-    /// Force refresh profile data
+
     func refreshProfile() async {
-        await profileManager.refreshProfile()
+        await manager.refreshProfile()
     }
-    
-    /// Update display name
+
     func updateDisplayName(_ newName: String) async {
-        await profileManager.updateDisplayName(newName)
+        await manager.updateDisplayName(newName)
     }
-    
-    /// Update avatar
+
     func updateAvatar(_ avatarURL: String) async {
-        await profileManager.updateAvatar(avatarURL)
+        await manager.updateAvatar(avatarURL)
+    }
+
+    func updateProfile(displayName: String? = nil, avatarUrl: String? = nil, bio: String? = nil) async {
+        await manager.updateProfile(displayName: displayName, avatarUrl: avatarUrl, bio: bio)
     }
 }

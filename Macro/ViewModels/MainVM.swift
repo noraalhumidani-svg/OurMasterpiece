@@ -33,7 +33,11 @@ class MainVM: NSObject, ObservableObject {
     func onAppear() async {
         await getCurrentUser()
         requestLocation()
-        await fetchNearbySpots()
+//        await fetchNearbySpots()
+        func onAppear() async {
+            await getCurrentUser()
+            requestLocation()
+        }
     }
 
     //Get current user
@@ -67,10 +71,20 @@ class MainVM: NSObject, ObservableObject {
 
 // MARK: - CLLocationManagerDelegate
 extension MainVM: CLLocationManagerDelegate {
-    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        currentLocation = locations.last
-        // Stop updating after we get the location to save battery
+    func locationManager(
+        _ manager: CLLocationManager,
+        didUpdateLocations locations: [CLLocation]
+    )
+    {
+        guard let location = locations.last else { return }
+
+        currentLocation = location
+
         manager.stopUpdatingLocation()
+
+        Task {
+            await fetchNearbySpots()
+        }
     }
     
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {

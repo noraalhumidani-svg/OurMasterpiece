@@ -80,9 +80,29 @@ class AppFlowManager: ObservableObject {
         userDefaults.set(true, forKey: "hasSeenOnboarding")
         currentFlow = .signIn
     }
-    
+    // ✅ Fixed — checks profile before deciding where to go
     func completeSignIn() {
-        currentFlow = .chooseAvatar
+        Task {
+            do {
+                let response = try await ProfileService.shared.getProfile()
+                let profile  = response.profile
+
+                if let displayName = profile.displayName, !displayName.isEmpty {
+                    // Fully set up — go straight to main
+                    currentFlow = .main
+                } else if let avatarUrl = profile.avatarUrl, !avatarUrl.isEmpty {
+                    // Has avatar but no name
+                    selectedAvatarURL = avatarUrl
+                    currentFlow = .addName
+                } else {
+                    // Needs full onboarding setup
+                    currentFlow = .chooseAvatar
+                }
+            } catch {
+                // Profile doesn't exist yet — new user, start setup
+                currentFlow = .chooseAvatar
+            }
+        }
     }
     
     func completeAvatarSelection(avatarURL: String) {
@@ -100,6 +120,7 @@ class AppFlowManager: ObservableObject {
         userName = ""
         ProfileManager.shared.signOut()
         currentFlow = .signIn
+        
     }
     
     func resetToOnboarding() {

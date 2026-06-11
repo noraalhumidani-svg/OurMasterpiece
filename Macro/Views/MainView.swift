@@ -38,8 +38,10 @@ struct MainView: View {
                     ProfileButton(avatarURL: profileManager.avatarURL) { usersprofile = true }
                     Spacer()
                     //not set yet
-                    FriendsDisplayButton(friendsCount: 5, action: { showFriends = true })
+                    FriendsDisplayButton( action: { showFriends = true })
                     Spacer()
+                    Spacer()
+                        .frame(width: 48)    //for now, instead of Leaderboard button
 //                    ZStack {
 //                        CircularGlassButtonComponent()
 //                        Image(systemName: "star.fill")
@@ -66,7 +68,7 @@ struct MainView: View {
                 .padding(.trailing, 27)
                 .padding(.bottom, 35)
             }
-//            .sheet(isPresented: $showFriends) { FriendsSheetView() }
+            .sheet(isPresented: $showFriends) { FriendsSheetView() }
             .sheet(isPresented: $showSpotDetails) {
                 if let spot = vm.selectedSpot {
                     SpotDetailsView(spotId: spot.id)

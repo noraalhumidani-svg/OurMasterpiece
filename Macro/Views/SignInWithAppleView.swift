@@ -1,179 +1,139 @@
-// QuickSignInView.swift
-// Drop into your project to test Sign in with Apple + Supabase linking.
-// Shows the session token and profile after sign-in.
-
 import SwiftUI
 import AuthenticationServices
-internal import Auth
 
 struct SignInWithAppleView: View {
     let flowManager: AppFlowManager
 
-    @State private var status  = "خريطتك الحالية"
-    @State private var token   = ""
-    @State private var profile = ""
-    @State private var loading = false
-    @State private var error   = ""
+    @StateObject private var vm = SignInViewModel()
 
     var body: some View {
-        VStack(spacing: 24) {
-            // ── Status ────────────────────────────────────────────────────────
-            VStack(spacing: 6) {
-                Image(systemName: token.isEmpty ? "person.slash" : "checkmark.seal.fill")
-                    .font(.system(size: 40))
-                    .foregroundStyle(.secondary )
-                Text(status)
-                    .font(.appHeadline)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.top, 40)
+        VStack(spacing: 16) {
 
-            // ── Sign in button ────────────────────────────────────────────────
-            if token.isEmpty {
-                SignInWithAppleButton { request in
-                    request.requestedScopes = [.email, .fullName]
-                } onCompletion: { result in
-                    Task { 
-                        await handleSignIn(result: result)
-                    }
-                }
-                .frame(height: 50)
-                .padding(.horizontal, 40)
-                .disabled(loading)
-            } else {
-                Button(role: .destructive) {
-                    Task { await signOut() }
-                } label: {
-                    Label("Sign Out", systemImage: "rectangle.portrait.and.arrow.right")
-                }
-                .buttonStyle(.bordered)
+
+
+            Spacer()
+
+            
+                Image("marreet_logo")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 150, height: 150)
                 
-                Button {
-                    flowManager.completeSignIn()
-                } label: {
-                    Text("Next")
-                        .font(.headline)
-                        .foregroundStyle(.white)
-                        .frame(maxWidth: .infinity)
-                        .padding()
-                        .background(Color("PrimaryColor"))
-                        .cornerRadius(20)
-                }
-                .padding(.horizontal, 40)
+             
+                    .font(.system(size: 48))
+                    .foregroundStyle(.blue)
+
+                Text("Marreet")
+                    .font(.appTitle)
+
+                Text("Discover and share the best spots around you.")
+                    .font(.appHeadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 32)
             }
 
-            if loading { ProgressView() }
+            Spacer()
 
-            // ── Token ─────────────────────────────────────────────────────────
-            if !token.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("Access Token", systemImage: "key.fill")
-                        .font(.appCaption).fontWeight(.semibold).foregroundStyle(.secondary)
-                    Text(String(token.prefix(60)) + "…")
-                        .font(.system(.caption2, design: .monospaced))
-                        .foregroundStyle(.primary)
-                        .padding(10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
-                    Button {
-                        UIPasteboard.general.string = token
-                        status = "Token copied ✓"
-                    } label: {
-                        Label("Copy Full Token", systemImage: "doc.on.doc")
-                            .font(.appCaption)
-                    }
+            SignInWithAppleButton { request in
+                request.requestedScopes = [.email, .fullName]
+            } onCompletion: { result in
+                Task {
+                    guard let credential = try? result.get().credential
+                            as? ASAuthorizationAppleIDCredential
+                    else { return }
+
+                    let success = await vm.signIn(credential: credential)
+                    if success { flowManager.completeSignIn() }
                 }
-                .padding(.horizontal)
+            }
+            .frame(height: 50)
+            .padding(.horizontal, 40)
+            .disabled(vm.isLoading)
+
+            if vm.isLoading {
+                ProgressView()
             }
 
-            // ── Profile ───────────────────────────────────────────────────────
-            if !profile.isEmpty {
-                VStack(alignment: .leading, spacing: 8) {
-                    Label("Profile Row in DB", systemImage: "person.text.rectangle")
-                        .font(.appCaption).fontWeight(.semibold).foregroundStyle(.secondary)
-                    Text(profile)
-                        .font(.system(.caption2, design: .monospaced))
-                        .padding(10)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.quaternary, in: RoundedRectangle(cornerRadius: 8))
-                }
-                .padding(.horizontal)
-            }
-
-            // ── Error ─────────────────────────────────────────────────────────
-            if !error.isEmpty {
+            if let error = vm.error {
                 Text(error)
-                    .font(.appCaption)
+                    .font(.caption)
                     .foregroundStyle(.red)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
             }
 
             Spacer()
+
+            Text("Join your friends and explore hidden gems nearby.")
+                .font(.appCaption)
+                .foregroundStyle(.secondary)
+                .padding(.bottom, 20)
+            // ── Sign in with Apple ─────────────────────────────────────────────
+//            SignInWithAppleButton { request in
+//                request.requestedScopes = [.email, .fullName]
+//            } onCompletion: { result in
+//                Task {
+//                    // Extract credential and pass directly to VM
+//                    // AuthService handles everything else internally
+//                    guard let credential = try? result.get().credential
+//                            as? ASAuthorizationAppleIDCredential
+//                    else { return }
+//
+//                    let success = await vm.signIn(credential: credential)
+//                    if success { flowManager.completeSignIn() }
+//                }
+//            }
+//            .frame(height: 50)
+//            .padding(.horizontal, 40)
+//            .disabled(vm.isLoading)
+//
+//            if vm.isLoading { ProgressView() }
+
+//            if let error = vm.error {
+//                Text(error)
+//                    .font(.caption)
+//                    .foregroundStyle(.red)
+//                    .multilineTextAlignment(.center)
+//                    .padding(.horizontal)
+//            }
+
+//            Spacer()
+
+            // ── Demo accounts — stripped out in App Store builds ───────────────
+            #if DEBUG
+            VStack(spacing: 10) {
+                Divider()
+                Text("App Review")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+
+                HStack(spacing: 12) {
+                    Button("Demo A") {
+                        Task {
+                            let success = await vm.signInWithDemo(
+                                email    : "reviewer1@yourdomain.com",
+                                password : "DemoPass123!"
+                            )
+                            if success { flowManager.completeSignIn() }
+                        }
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button("Demo B") {
+                        Task {
+                            let success = await vm.signInWithDemo(
+                                email    : "reviewer2@yourdomain.com",
+                                password : "DemoPass123!"
+                            )
+                            if success { flowManager.completeSignIn() }
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .padding(.bottom, 8)
+            }
+            #endif
         }
-        .navigationTitle("Sign In Test")
-        .navigationBarTitleDisplayMode(.inline)
     }
 
-    // ── Handlers ──────────────────────────────────────────────────────────────
-
-    func handleSignIn(result: Result<ASAuthorization, Error>) async {
-        loading = true
-        error   = ""
-        defer { loading = false }
-
-        do {
-            guard let credential = try result.get().credential
-                    as? ASAuthorizationAppleIDCredential
-            else { return }
-
-            // 1. Sign in via AuthService (links Apple → Supabase → profiles trigger)
-            try await AuthService.shared.signIn(credential: credential)
-
-            // 2. Get the session through AuthService
-            let session = try await AuthService.shared.getCurrentSession()
-            token  = session.accessToken
-            status = "Signed in ✓"
-
-            // 3. Fetch the profile to confirm DB row was created
-            await fetchProfile()
-
-        } catch {
-            self.error  = error.localizedDescription
-            self.status = "Sign in failed"
-        }
-    }
-
-    func fetchProfile() async {
-        do {
-            let response = try await ProfileService.shared.getProfile()
-            let p = response.profile
-            profile = """
-            id:           \(p.id)
-            username:     \(p.username)
-            display_name: \(p.displayName ?? "—")
-            spots:        \(response.spotsCount)
-            friends:      \(response.friendsCount)
-            """
-        } catch {
-            profile = "Profile fetch failed: \(error.localizedDescription)"
-        }
-    }
-
-    func signOut() async {
-        do {
-            try await AuthService.shared.signOut()
-            token   = ""
-            profile = ""
-            status  = "Signed out"
-            ProfileManager.shared.signOut()
-            flowManager.signOut()
-        } catch {
-            self.error = error.localizedDescription
-        }
-    }
-}
-
-//#Preview {
-//    NavigationStack { QuickSignInView() }
-//}

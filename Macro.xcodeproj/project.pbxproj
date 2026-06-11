@@ -13,6 +13,7 @@
 		813B17F22FBDAF4E00BE82DF /* Realtime in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F12FBDAF4E00BE82DF /* Realtime */; };
 		813B17F42FBDAF5200BE82DF /* Storage in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F32FBDAF5200BE82DF /* Storage */; };
 		813B17F62FBDAF5500BE82DF /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 813B17F52FBDAF5500BE82DF /* Supabase */; };
+		BFABD4DB2FDAAFC700B36CF8 /* ver2.icon in Resources */ = {isa = PBXBuildFile; fileRef = BFABD4DA2FDAAFC700B36CF8 /* ver2.icon */; };
 		BFDEBBEE2FD80CC000641E58 /* Secrets.xcconfig in Resources */ = {isa = PBXBuildFile; fileRef = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */; };
 /* End PBXBuildFile section */
 
@@ -34,9 +35,10 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		813B16132FB1B50C00BE82DF /* Macro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Macro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		813B16132FB1B50C00BE82DF /* Marreet مريت.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Marreet مريت.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		813B16202FB1B50D00BE82DF /* MacroTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacroTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		813B162A2FB1B50D00BE82DF /* MacroUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacroUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BFABD4DA2FDAAFC700B36CF8 /* ver2.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = ver2.icon; sourceTree = "<group>"; };
 		BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -105,13 +107,14 @@
 				813B17EA2FBDAF3E00BE82DF /* Frameworks */,
 				813B16142FB1B50C00BE82DF /* Products */,
 				BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */,
+				BFABD4DA2FDAAFC700B36CF8 /* ver2.icon */,
 			);
 			sourceTree = "<group>";
 		};
 		813B16142FB1B50C00BE82DF /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				813B16132FB1B50C00BE82DF /* Macro.app */,
+				813B16132FB1B50C00BE82DF /* Marreet مريت.app */,
 				813B16202FB1B50D00BE82DF /* MacroTests.xctest */,
 				813B162A2FB1B50D00BE82DF /* MacroUITests.xctest */,
 			);
@@ -153,7 +156,7 @@
 				813B17F52FBDAF5500BE82DF /* Supabase */,
 			);
 			productName = Macro;
-			productReference = 813B16132FB1B50C00BE82DF /* Macro.app */;
+			productReference = 813B16132FB1B50C00BE82DF /* Marreet مريت.app */;
 			productType = "com.apple.product-type.application";
 		};
 		813B161F2FB1B50D00BE82DF /* MacroTests */ = {
@@ -252,6 +255,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BFDEBBEE2FD80CC000641E58 /* Secrets.xcconfig in Resources */,
+				BFABD4DB2FDAAFC700B36CF8 /* ver2.icon in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -436,8 +440,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = ver2;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Macro/Macro.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -445,6 +450,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Macro/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Marreet مريت";
 				INFOPLIST_KEY_NSCameraUsageDescription = "please allow acess to camera so you can take photos of your spot and share them with friends ";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app needs location access to show nearby spots and let you add spots at your current location.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app needs location access to show nearby spots and let you add spots at your current location.";
@@ -459,7 +465,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.marreet.ourmasterpiece;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Marreet مريت";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
@@ -474,8 +480,9 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = BFDEBBED2FD80CC000641E58 /* Secrets.xcconfig */;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_APPICON_NAME = ver2;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = NO;
 				CODE_SIGN_ENTITLEMENTS = Macro/Macro.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -483,6 +490,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Macro/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Marreet مريت";
 				INFOPLIST_KEY_NSCameraUsageDescription = "please allow acess to camera so you can take photos of your spot and share them with friends ";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "This app needs location access to show nearby spots and let you add spots at your current location.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "This app needs location access to show nearby spots and let you add spots at your current location.";
@@ -497,7 +505,7 @@
 				);
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.marreet.ourmasterpiece;
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_NAME = "Marreet مريت";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
