@@ -7,20 +7,7 @@
 
 import SwiftUI
 
-struct CurveShape: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: 0, y: 0))
-        path.addLine(to: CGPoint(x: rect.width, y: 0))
-        path.addLine(to: CGPoint(x: rect.width, y: rect.height * 0.75))
-        path.addQuadCurve(
-            to: CGPoint(x: 0, y: rect.height * 0.75),
-            control: CGPoint(x: rect.width / 2, y: rect.height * 1.1)
-        )
-        path.closeSubpath()
-        return path
-    }
-}
+
 struct UserProfile: View {
     
     @EnvironmentObject var flowManager: AppFlowManager
@@ -118,8 +105,11 @@ struct UserProfile: View {
 
             Button("Delete", role: .destructive) {
                 Task {
-//                    await vm.deleteAccount()
+                    await vm.deleteAccount()
+
                     dismiss()
+                    flowManager.deleteAccount()
+
                 }
             }
         } message: {
@@ -129,5 +119,21 @@ struct UserProfile: View {
         .task {
             await vm.loadProfileIfNeeded()
         }
+    }
+}
+
+
+struct CurveShape: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: 0, y: 0))
+        path.addLine(to: CGPoint(x: rect.width, y: 0))
+        path.addLine(to: CGPoint(x: rect.width, y: rect.height * 0.75))
+        path.addQuadCurve(
+            to: CGPoint(x: 0, y: rect.height * 0.75),
+            control: CGPoint(x: rect.width / 2, y: rect.height * 1.1)
+        )
+        path.closeSubpath()
+        return path
     }
 }

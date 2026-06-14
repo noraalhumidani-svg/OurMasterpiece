@@ -44,4 +44,15 @@ class ProfileService {
         )
         return response.profile
     }
+    
+    
+    func deleteAccount() async throws {
+//        print( APIClient.shared.accessToken )
+        let _: SuccessResponse = try await client.request(
+            .deleteProfile,
+            method: "POST"
+        )
+        // Clear local session after account deletion
+        APIClient.shared.accessToken = nil
+    }
 }

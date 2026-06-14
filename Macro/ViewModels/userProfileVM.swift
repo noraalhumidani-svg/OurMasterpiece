@@ -6,8 +6,10 @@ import Combine
 @MainActor
 class UserProfileVM: ObservableObject {
 
+
     @Published var displayName  : String  = ""
     @Published var username     : String  = ""
+//    @Published var userId  : String  = ""
     @Published var avatarUrl    : String? = nil
     @Published var spotsCount   : Int     = 0
     @Published var friendsCount : Int     = 0
@@ -31,6 +33,10 @@ class UserProfileVM: ObservableObject {
         manager.$currentProfile
             .map { $0?.profile.username ?? "" }
             .assign(to: &$username)
+        
+//        manager.$currentProfile
+//            .map { $0?.profile.id ?? "" }
+//            .assign(to: &userId)
 
         manager.$currentProfile
             .map { $0?.profile.avatarUrl }
@@ -71,5 +77,9 @@ class UserProfileVM: ObservableObject {
 
     func updateProfile(displayName: String? = nil, avatarUrl: String? = nil, bio: String? = nil) async {
         await manager.updateProfile(displayName: displayName, avatarUrl: avatarUrl, bio: bio)
+    }
+    
+    func deleteAccount() async {
+        await manager.deleteAccount()
     }
 }

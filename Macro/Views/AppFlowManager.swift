@@ -123,6 +123,14 @@ class AppFlowManager: ObservableObject {
         
     }
     
+    func deleteAccount() {
+        // Reset flow but keep onboarding as seen
+        selectedAvatarURL = ""
+        userName = ""
+        currentFlow = .signIn
+        
+    }
+    
     func resetToOnboarding() {
         // This can be used for testing or if you need to reset completely
         userDefaults.removeObject(forKey: "hasSeenOnboarding")
