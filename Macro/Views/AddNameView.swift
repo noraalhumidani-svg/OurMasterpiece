@@ -35,7 +35,7 @@ struct AddNameView: View {
         .padding()
     }
 }
-
-#Preview {
-    AddNameView(avatarURL: "https://example.com/avatar.png", flowManager: AppFlowManager())
-}
+//
+//#Preview {
+//    AddNameView(avatarURL: "https://example.com/avatar.png", flowManager: AppFlowManager())
+//}

@@ -53,6 +53,17 @@ class AuthService {
         APIClient.shared.accessToken = session.accessToken
     }
     
+    
+    // ── Demo sign in — email/password (DEBUG only) ────────────────────────────
+ 
+    #if DEBUG
+    func signInWithEmailPassword(email: String, password: String) async throws {
+        try await supabase.auth.signIn(email: email, password: password)
+        let session = try await supabase.auth.session
+        APIClient.shared.accessToken = session.accessToken
+    }
+    #endif
+    
     // ── Session Management ────────────────────────────────────────────────────
     
     /// Check if user is currently authenticated

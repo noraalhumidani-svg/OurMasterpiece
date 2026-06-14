@@ -22,9 +22,13 @@ struct CurveShape: Shape {
     }
 }
 struct UserProfile: View {
+    
+    @EnvironmentObject var flowManager: AppFlowManager
+    
     @Environment(\.dismiss) var dismiss
-    @StateObject private var vm = userProfileVM()
+    @StateObject private var vm = UserProfileVM()
     @State private var isEditing = false
+    @State private var showDeleteAlert = false
 
     var body: some View {
         ZStack(alignment: .leading) {
@@ -65,7 +69,7 @@ struct UserProfile: View {
                     ForEach([
                         ("\(vm.spotsCount)", "Spots"),
                         ("\(vm.friendsCount)", "Friends"),
-                        ("3", "Badges")
+                        ("0", "Badges")
                     ], id: \.0) { val, label in
                         VStack(spacing: 4) {
                             Text(val).font(.appTitle2.bold())
@@ -75,11 +79,55 @@ struct UserProfile: View {
                 }
 
                 Spacer()
-                PrimaryButton(buttonLabel: "Share your profile")
-                    .padding(.bottom, 300)
+                // MARK: Actions (Sign out + Delete)
+                VStack(spacing: 12) {
+
+                    Button {
+                        Task {
+                            try? await AuthService.shared.signOut()
+//                            dismiss()
+                            flowManager.signOut()
+                        }
+                    } label: {
+                        Text("Sign Out")
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .background(.thinMaterial)
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+
+                    Button {
+                        showDeleteAlert = true
+                    } label: {
+                        Text("Delete Account")
+                            .frame(maxWidth: .infinity)
+                            .padding()
+                            .foregroundStyle(.red)
+                            .background(.red.opacity(0.1))
+                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                    }
+                }
+                .padding(.horizontal)
+                .padding(.bottom, 20)
             }
         }
-        //.navigationBarHidden(true)
-        .task { await vm.loadProfileIfNeeded() }
+
+        // MARK: Delete Confirmation
+        .alert("Delete Account?", isPresented: $showDeleteAlert) {
+            Button("Cancel", role: .cancel) { }
+
+            Button("Delete", role: .destructive) {
+                Task {
+//                    await vm.deleteAccount()
+                    dismiss()
+                }
+            }
+        } message: {
+            Text("This action cannot be undone.")
+        }
+
+        .task {
+            await vm.loadProfileIfNeeded()
+        }
     }
 }

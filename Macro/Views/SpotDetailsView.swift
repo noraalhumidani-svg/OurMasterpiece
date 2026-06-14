@@ -57,24 +57,24 @@ struct SpotDetailsView: View {
                 }
                 
                 // Visit info
-                HStack {
-                    Text("Visits: \(vm.visitCount)")
-                        .font(.appBody)
-                        .foregroundColor(.secondary)
-                    Spacer()
-                    if vm.visitedByMe {
-                        Text("✓ Visited")
-                            .font(.appBody)
-                            .foregroundColor(.green)
-                    }
-                }
+//                HStack {
+//                    Text("Visits: \(vm.visitCount)")
+//                        .font(.appBody)
+//                        .foregroundColor(.secondary)
+//                    Spacer()
+//                    if vm.visitedByMe {
+//                        Text("✓ Visited")
+//                            .font(.appBody)
+//                            .foregroundColor(.green)
+//                    }
+//                }
                 
                 // Visit button
-                PrimaryButton(buttonLabel: vm.visitedByMe ? "Visit Again" : "Visit") {
-                    Task {
-                        await vm.visitSpot(spotId: spotId)
-                    }
-                }
+//                PrimaryButton(buttonLabel: vm.visitedByMe ? "Visit Again" : "Visit") {
+//                    Task {
+//                        await vm.visitSpot(spotId: spotId)
+//                    }
+//                }
             } else if let error = vm.error {
                 VStack {
                     Text("Error")

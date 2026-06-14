@@ -1,119 +1,118 @@
+// ProfileManager.swift
+// Single source of truth for the current user's profile.
+// All VMs that need profile data observe this.
+
 import Foundation
 import SwiftUI
 import Combine
 
 @MainActor
 class ProfileManager: ObservableObject {
+
     static let shared = ProfileManager()
-    
-    @Published var currentProfile: ProfileResponse?
-    @Published var isLoading = false
-    @Published var error: String?
-    
-    private var hasLoadedProfile = false
-    
     private init() {}
-    
-    // MARK: - Profile Loading
-    
+
+    @Published var currentProfile : ProfileResponse?
+    @Published var isLoading      : Bool    = false
+    @Published var error          : String? = nil
+
+    private var hasLoadedProfile = false
+
+    // ── Load ──────────────────────────────────────────────────────────────────
+
     func loadProfileIfNeeded() async {
         guard !hasLoadedProfile && !isLoading else { return }
         await loadProfile()
     }
-    
+
     func loadProfile() async {
         isLoading = true
-        error = nil
-        
+        error     = nil
+        defer { isLoading = false }
+
         do {
             try await AuthService.shared.refreshSessionIfNeeded()
-            let response = try await ProfileService.shared.getProfile()
-            currentProfile = response
+            currentProfile   = try await ProfileService.shared.getProfile()
             hasLoadedProfile = true
         } catch {
             self.error = error.localizedDescription
         }
-        
-        isLoading = false
     }
-    
+
     func refreshProfile() async {
         hasLoadedProfile = false
         await loadProfile()
     }
-    
-    // MARK: - Avatar Management
-    
+
+    // ── Update ────────────────────────────────────────────────────────────────
+
     func updateAvatar(_ avatarURL: String) async {
-        guard let profile = currentProfile?.profile else { return }
-        
         isLoading = true
-        error = nil
-        
+        error     = nil
+        defer { isLoading = false }
+
         do {
-            try await ProfileService.shared.updateProfileInfo(avatarUrl: avatarURL)
-            
-            // Update local cache
-            var updatedProfile = profile
-            // Note: Adjust this based on your actual Profile model structure
-            if var mutableProfile = currentProfile {
-                // This is a simplified update - adjust based on your Profile model
-                await refreshProfile() // For now, refresh to get updated data
-            }
+            let updated = try await ProfileService.shared.updateProfile(avatarUrl: avatarURL)
+            applyUpdate(updated)
         } catch {
             self.error = error.localizedDescription
         }
-        
-        isLoading = false
     }
-    
+
     func updateDisplayName(_ displayName: String) async {
-        guard let profile = currentProfile?.profile else { return }
-        
         isLoading = true
-        error = nil
-        
+        error     = nil
+        defer { isLoading = false }
+
         do {
-            try await ProfileService.shared.updateProfileInfo(displayName: displayName)
-            await refreshProfile() // Refresh to get updated data
+            let updated = try await ProfileService.shared.updateProfile(displayName: displayName)
+            applyUpdate(updated)
         } catch {
             self.error = error.localizedDescription
         }
-        
-        isLoading = false
     }
-    
-    // MARK: - Convenience Properties
-    
-    var avatarURL: String? {
-        return currentProfile?.profile.avatarUrl
+
+    func updateProfile(displayName: String? = nil, avatarUrl: String? = nil, bio: String? = nil) async {
+        isLoading = true
+        error     = nil
+        defer { isLoading = false }
+
+        do {
+            let updated = try await ProfileService.shared.updateProfile(
+                displayName : displayName,
+                avatarUrl   : avatarUrl,
+                bio         : bio
+            )
+            applyUpdate(updated)
+        } catch {
+            self.error = error.localizedDescription
+        }
     }
-    
-    var displayName: String {
-        return currentProfile?.profile.displayName ?? currentProfile?.profile.username ?? ""
+
+    // ── Apply update locally — no network reload needed ───────────────────────
+
+    private func applyUpdate(_ updated: Profile) {
+        guard let current = currentProfile else { return }
+        currentProfile = ProfileResponse(
+            profile      : updated,
+            spotsCount   : current.spotsCount,
+            friendsCount : current.friendsCount
+        )
     }
-    
-    var username: String {
-        return currentProfile?.profile.username ?? ""
-    }
-    
-    var spotsCount: Int {
-        return currentProfile?.spotsCount ?? 0
-    }
-    
-    var friendsCount: Int {
-        return currentProfile?.friendsCount ?? 0
-    }
-    
-    // MARK: - Cache Management
-    
-    func clearCache() {
-        currentProfile = nil
-        hasLoadedProfile = false
-        error = nil
-    }
-    
+
+    // ── Convenience ───────────────────────────────────────────────────────────
+
+    var avatarURL    : String? { currentProfile?.profile.avatarUrl }
+    var displayName  : String  { currentProfile?.profile.displayName ?? username }
+    var username     : String  { currentProfile?.profile.username ?? "" }
+    var spotsCount   : Int     { currentProfile?.spotsCount ?? 0 }
+    var friendsCount : Int     { currentProfile?.friendsCount ?? 0 }
+
+    // ── Sign out ──────────────────────────────────────────────────────────────
+
     func signOut() {
-        clearCache()
+        currentProfile   = nil
+        hasLoadedProfile = false
+        error            = nil
     }
 }

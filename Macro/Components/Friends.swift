@@ -27,7 +27,7 @@ struct FriendRow: View {
                 )//replace with avatar compnent
 
             Text(name)
-                .foregroundColor(.white)
+//                .foregroundColor(.white)
                 .font(.appCaption)
 
             Spacer()

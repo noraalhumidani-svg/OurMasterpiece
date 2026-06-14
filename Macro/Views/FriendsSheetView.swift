@@ -52,6 +52,7 @@ struct FriendsSheetView: View {
                          .foregroundColor(.black)
                          .onTapGesture {
                              showAddFriend = true
+                             print("fredwscdews")
                          }
                          .font(.appTitle2)
                          
@@ -203,7 +204,7 @@ private struct SectionHeader: View {
     let title: String
     var body: some View {
         Text(title)
-            .foregroundColor(.white.opacity(0.30))
+//            .foregroundColor(.white.opacity(0.30))
             .font(.appSubheadline)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.vertical, 8)

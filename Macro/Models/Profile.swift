@@ -33,3 +33,15 @@ struct ProfileResponse: Codable {
         case friendsCount = "friends_count"
     }
 }
+// ── Update Profile ────────────────────────────────────────────────────────────
+ 
+struct UpdateProfileRequest: Encodable {
+    let displayName : String?
+    let avatarUrl   : String?
+    let bio         : String?
+    enum CodingKeys: String, CodingKey {
+        case bio
+        case displayName = "display_name"
+        case avatarUrl   = "avatar_url"
+    }
+}
