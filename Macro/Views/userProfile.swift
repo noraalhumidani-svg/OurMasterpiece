@@ -21,10 +21,10 @@ struct CurveShape: Shape {
         return path
     }
 }
+
 struct UserProfile: View {
-    
+
     @EnvironmentObject var flowManager: AppFlowManager
-    
     @Environment(\.dismiss) var dismiss
     @StateObject private var vm = UserProfileVM()
     @State private var isEditing = false
@@ -48,7 +48,7 @@ struct UserProfile: View {
                 VStack(spacing: 2) {
                     HStack(spacing: 8) {
                         if isEditing {
-                            TextField("Name", text: $vm.displayName)
+                            TextField("profile_name_field", text: $vm.displayName)
                                 .font(.appTitle2.bold())
                                 .multilineTextAlignment(.center)
                                 .onSubmit {
@@ -67,29 +67,28 @@ struct UserProfile: View {
 
                 HStack(spacing: 40) {
                     ForEach([
-                        ("\(vm.spotsCount)", "Spots"),
-                        ("\(vm.friendsCount)", "Friends"),
-                        ("0", "Badges")
+                        ("\(vm.spotsCount)",   "profile_spots"),
+                        ("\(vm.friendsCount)", "profile_friends"),
+                        ("0",                  "profile_badges")
                     ], id: \.0) { val, label in
                         VStack(spacing: 4) {
                             Text(val).font(.appTitle2.bold())
-                            Text(label).font(.appCaption).foregroundStyle(.gray)
+                            Text(LocalizedStringKey(label)).font(.appCaption).foregroundStyle(.gray)
                         }
                     }
                 }
 
                 Spacer()
+
                 // MARK: Actions (Sign out + Delete)
                 VStack(spacing: 12) {
-
                     Button {
                         Task {
                             try? await AuthService.shared.signOut()
-//                            dismiss()
                             flowManager.signOut()
                         }
                     } label: {
-                        Text("Sign Out")
+                        Text("profile_signout")
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(.thinMaterial)
@@ -99,7 +98,7 @@ struct UserProfile: View {
                     Button {
                         showDeleteAlert = true
                     } label: {
-                        Text("Delete Account")
+                        Text("profile_delete")
                             .frame(maxWidth: .infinity)
                             .padding()
                             .foregroundStyle(.red)
@@ -113,19 +112,16 @@ struct UserProfile: View {
         }
 
         // MARK: Delete Confirmation
-        .alert("Delete Account?", isPresented: $showDeleteAlert) {
-            Button("Cancel", role: .cancel) { }
-
-            Button("Delete", role: .destructive) {
+        .alert("profile_delete_title", isPresented: $showDeleteAlert) {
+            Button("profile_cancel", role: .cancel) { }
+            Button("profile_delete_btn", role: .destructive) {
                 Task {
-//                    await vm.deleteAccount()
                     dismiss()
                 }
             }
         } message: {
-            Text("This action cannot be undone.")
+            Text("profile_delete_confirm")
         }
-
         .task {
             await vm.loadProfileIfNeeded()
         }

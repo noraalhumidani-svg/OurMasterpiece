@@ -5,17 +5,16 @@ struct SpotDetailsView: View {
     let spotId: String
     @StateObject private var vm = SpotDetailsVM()
     @Environment(\.dismiss) private var dismiss
-      
+
     var body: some View {
         VStack(spacing: 16) {
             if vm.isLoading {
-                ProgressView("Loading...")
+                ProgressView("spot_loading")
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let spot = vm.spot {
-                // Image
+
                 ImageView(imageUrl: spot.imageUrl)
-                
-                // Spot info
+
                 HStack {
                     if let avatarUrl = spot.owner?.avatarUrl {
                         Avatar(imageUrl: avatarUrl, size: 50)
@@ -32,7 +31,7 @@ struct SpotDetailsView: View {
                     VStack(alignment: .leading) {
                         Text(spot.title)
                             .font(.appTitle2)
-                        Text(spot.owner?.username ?? "Unknown")
+                        Text(spot.owner?.username ?? NSLocalizedString("spot_unknown", comment: ""))
                             .font(.appBody)
                             .foregroundColor(.secondary)
                     }
@@ -44,8 +43,7 @@ struct SpotDetailsView: View {
                             .font(.appTitle2)
                     }
                 }
-                
-                // Message content
+
                 if let message = spot.message, !message.isEmpty {
                     Text(message)
                         .font(.appBody)
@@ -55,29 +53,10 @@ struct SpotDetailsView: View {
                         .background(.ultraThinMaterial)
                         .cornerRadius(12)
                 }
-                
-                // Visit info
-//                HStack {
-//                    Text("Visits: \(vm.visitCount)")
-//                        .font(.appBody)
-//                        .foregroundColor(.secondary)
-//                    Spacer()
-//                    if vm.visitedByMe {
-//                        Text("✓ Visited")
-//                            .font(.appBody)
-//                            .foregroundColor(.green)
-//                    }
-//                }
-                
-                // Visit button
-//                PrimaryButton(buttonLabel: vm.visitedByMe ? "Visit Again" : "Visit") {
-//                    Task {
-//                        await vm.visitSpot(spotId: spotId)
-//                    }
-//                }
+
             } else if let error = vm.error {
                 VStack {
-                    Text("Error")
+                    Text("spot_error_title")
                         .font(.appTitle2)
                     Text(error)
                         .font(.appBody)
@@ -94,7 +73,6 @@ struct SpotDetailsView: View {
         }
     }
 }
-
 
 #Preview {
     SpotDetailsView(spotId: "sample-spot-id")

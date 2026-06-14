@@ -58,7 +58,7 @@ struct OnboardingView: View {
                 }
             }
 
-            Button("Skip", action: onFinish)
+            Button("onboarding_skip", action: onFinish)
                 .foregroundColor(.primary)
                 .font(.appHeadline)
         }
@@ -79,7 +79,7 @@ struct OnboardingPageView: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 16) {
-                Text(page.title)
+                Text(page.titleKey)
                     .font(page.imageName == "plant_character" ? .appHeroTitle : .appLargeTitle)
                     .foregroundColor(.accent)
                     .multilineTextAlignment(titleTextAlignment)
@@ -88,14 +88,12 @@ struct OnboardingPageView: View {
                     .padding(.trailing, 20)
                     .padding(.top, 16)
 
-                if !page.subtitle.isEmpty {
-                    Text(page.subtitle.replacingOccurrences(of: "|", with: "\n"))
-                        .font(.appTitle)
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.leading, subtitleLeadingPadding)
-                        .padding(.trailing, 24)
-                }
+                Text(page.subtitleKey)
+                    .font(.appTitle)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.leading, subtitleLeadingPadding)
+                    .padding(.trailing, 24)
 
                 Spacer()
 
@@ -147,7 +145,7 @@ struct OnboardingPageView: View {
         Button {
             onAction()
         } label: {
-            Text(page.isLast ? "ابدأ" : "التالي")
+            Text(page.isLast ? "onboarding_start" : "onboarding_next")
                 .font(.appSubheadline)
                 .foregroundColor(.white)
                 .frame(width: page.isLast ? 205 : 100, height: 36)

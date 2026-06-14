@@ -11,24 +11,22 @@ import SwiftUI
 
 // MARK: - OnboardingPage
 struct OnboardingPage: Identifiable {
- 
     let id = UUID()
-    let title: String
-    let subtitle: String
+    let titleKey: LocalizedStringKey
+    let subtitleKey: LocalizedStringKey
     let imageName: String
     let isLast: Bool
     let imageAlignment: HorizontalAlignment
     let imageBottomOffset: CGFloat
     let titleSize: CGFloat
 }
-
 // MARK: - Static Data
 extension OnboardingPage {
     static let all: [OnboardingPage] = [
-        .init(title: "مريـــت", subtitle: "بمكان رهيب؟", imageName: "plant_character", isLast: false, imageAlignment: .trailing, imageBottomOffset: -44, titleSize: 96),
-        .init(title: "مو كل مكان يستحق\nالمشاركة", subtitle: "بعض الأماكن تستحق تبقى\nسر بينك وبين نفسك.", imageName: "flower_character", isLast: false, imageAlignment: .center, imageBottomOffset: -180, titleSize: 40),
-        .init(title: "خريطتك الخاصة", subtitle: "اجمع أماكنك المفضل \nبعيداً عن الزحمة.", imageName: "oud", isLast: false, imageAlignment: .leading, imageBottomOffset: 0, titleSize: 48),
-        .init(title: "شاركها مع اللي\nيستاهلون", subtitle: "احتفظ بأماكنك لنفسك أو \n شاركها مع الي يستاهل.", imageName: "bottle_character", isLast: false, imageAlignment: .trailing, imageBottomOffset: 0, titleSize: 48),
-        .init(title: "خريطتك تنتظرك", subtitle: "ابدأ أول دبوس في\nخريطتك.", imageName: "coffee_pot", isLast: true, imageAlignment: .leading, imageBottomOffset: 60, titleSize: 48)
+        .init(titleKey: "page1_title", subtitleKey: "page1_subtitle", imageName: "plant_character", isLast: false, imageAlignment: .trailing, imageBottomOffset: -44, titleSize: 96),
+        .init(titleKey: "page2_title", subtitleKey: "page2_subtitle", imageName: "flower_character", isLast: false, imageAlignment: .center, imageBottomOffset: -180, titleSize: 40),
+        .init(titleKey: "page3_title", subtitleKey: "page3_subtitle", imageName: "oud", isLast: false, imageAlignment: .leading, imageBottomOffset: 0, titleSize: 48),
+        .init(titleKey: "page4_title", subtitleKey: "page4_subtitle", imageName: "bottle_character", isLast: false, imageAlignment: .trailing, imageBottomOffset: 0, titleSize: 48),
+        .init(titleKey: "page5_title", subtitleKey: "page5_subtitle", imageName: "coffee_pot", isLast: true, imageAlignment: .leading, imageBottomOffset: 60, titleSize: 48)
     ]
 }

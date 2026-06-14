@@ -9,21 +9,17 @@ struct AddSpotView: View {
         ScrollView {
             VStack(spacing: 16) {
 
-    
                 ImageView()
                     .overlay {
                         CameraView(capturedImage: $vm.selectedImage)
                             .clipShape(RoundedRectangle(cornerRadius: 20))
                     }
 
-                // place name
-                GlassTextField(text: $vm.title, hint: "Place name")
+                GlassTextField(text: $vm.title, hint: NSLocalizedString("spot_place_name", comment: ""))
 
-                // description
-                GlassTextField(text: $vm.message, hint: "Type what you think...", type: .multiline)
+                GlassTextField(text: $vm.message, hint: NSLocalizedString("spot_description", comment: ""), type: .multiline)
 
-                // share with
-                Text("Share with")
+                Text("spot_share_with")
                     .foregroundColor(.white.opacity(0.30))
                     .font(.system(size: 14, weight: .medium))
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -31,11 +27,10 @@ struct AddSpotView: View {
 
                 ShareWith(users: [])
 
-                // post button
                 if vm.isLoading {
                     ProgressView()
                 } else {
-                    PrimaryButton(buttonLabel: "Post") {
+                    PrimaryButton(buttonLabel: NSLocalizedString("spot_post", comment: "")) {
                         Task { await vm.postSpot() }
                     }
                     .disabled(vm.title.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -56,6 +51,7 @@ struct AddSpotView: View {
         }
     }
 }
+
 #Preview {
     AddSpotView()
 }
