@@ -1,5 +1,7 @@
 import SwiftUI
 
+// MARK: - OnboardingView
+
 struct OnboardingView: View {
 
     @State private var currentIndex: Int = 0
@@ -32,7 +34,7 @@ struct OnboardingView: View {
             .clipped()
             .ignoresSafeArea()
         }
-        .background(Color.black.ignoresSafeArea())
+        .background(Color(.systemBackground).ignoresSafeArea())
         .environment(\.layoutDirection, .rightToLeft)
         .animation(.easeInOut(duration: 0.3), value: currentIndex)
     }
@@ -44,30 +46,170 @@ struct OnboardingView: View {
                 if currentIndex > 0 { currentIndex -= 1 }
             } label: {
                 Image(systemName: "chevron.left")
-                    .foregroundColor(.white)
+                    .foregroundColor(.primary)
                     .font(.appCallout)
             }
 
             HStack(spacing: 4) {
                 ForEach(0..<pages.count, id: \.self) { index in
                     Capsule()
-                        .fill(index <= currentIndex ? Color.orange : Color.white.opacity(0.25))
+                        .fill(index <= currentIndex ? Color.orange : Color.primary.opacity(0.25))
                         .frame(height: 4)
                 }
             }
 
             Button("Skip", action: onFinish)
-                .foregroundColor(.white)
+                .foregroundColor(.primary)
                 .font(.appHeadline)
         }
         .environment(\.layoutDirection, .leftToRight)
         .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(Color.black)
+        .background(Color(.systemBackground))
     }
 }
 
-#Preview {
+// MARK: - OnboardingPageView
+
+struct OnboardingPageView: View {
+
+    let page: OnboardingPage
+    let onAction: () -> Void
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(page.title)
+                    .font(page.imageName == "plant_character" ? .appHeroTitle : .appLargeTitle)
+                    .foregroundColor(.accent)
+                    .multilineTextAlignment(titleTextAlignment)
+                    .frame(maxWidth: .infinity, alignment: titleFrameAlignment)
+                    .padding(.leading, page.imageName == "flower_character" ? 80 : 24)
+                    .padding(.trailing, 20)
+                    .padding(.top, 16)
+
+                if !page.subtitle.isEmpty {
+                    Text(page.subtitle.replacingOccurrences(of: "|", with: "\n"))
+                        .font(.appTitle)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.leading, subtitleLeadingPadding)
+                        .padding(.trailing, 24)
+                }
+
+                Spacer()
+
+                Image(page.imageName)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: imageWidth, height: imageHeight)
+                    .frame(maxWidth: .infinity, alignment: imageFrameAlignment)
+                    .padding(horizontalPaddingEdge, horizontalPaddingValue)
+                    .padding(.bottom, page.imageBottomOffset)
+            }
+
+            nextButton
+                .padding(.bottom, buttonBottomPadding)
+        }
+    }
+
+    private var buttonBottomPadding: CGFloat {
+        80
+    }
+
+    private var subtitleSize: CGFloat {
+        if page.imageName == "plant_character" { return 40 }
+        if page.imageName == "oud" { return 36 }
+        if page.imageName == "flower_character" { return 30 }
+        if page.imageName == "bottle_character" { return 32 }
+        if page.imageName == "coffee_pot" { return 40 }
+        return page.imageAlignment == .center ? 35 : 32
+    }
+
+    private var titleTextAlignment: TextAlignment { .leading }
+
+    private var titleFrameAlignment: Alignment { .leading }
+
+    private var subtitleLeadingPadding: CGFloat {
+        switch page.imageName {
+        case "flower_character": return 80
+        case "oud", "bottle_character", "coffee_pot": return 24
+        default: return 140
+        }
+    }
+
+    private var subtitleTextAlignment: TextAlignment {
+        if page.imageName == "plant_character" { return .center }
+        return page.imageAlignment == .center ? .center : .leading
+    }
+
+    private var nextButton: some View {
+        Button {
+            onAction()
+        } label: {
+            Text(page.isLast ? "ابدأ" : "التالي")
+                .font(.appSubheadline)
+                .foregroundColor(.white)
+                .frame(width: page.isLast ? 205 : 100, height: 36)
+                .background(Color(red: 236/255, green: 99/255, blue: 44/255))
+                .clipShape(Capsule())
+                .glassEffect()
+        }
+    }
+
+    private var imageWidth: CGFloat {
+        if page.imageName == "plant_character" { return 497 }
+        if page.imageName == "oud" { return 286 }
+        if page.imageName == "bottle_character" { return 257 }
+        if page.imageName == "flower_character" { return 550 }
+        if page.imageName == "coffee_pot" { return 420 }
+        return page.imageAlignment == .center ? 520 : 510
+    }
+
+    private var imageHeight: CGFloat {
+        if page.imageName == "plant_character" { return 502 }
+        if page.imageName == "oud" { return 409 }
+        if page.imageName == "bottle_character" { return 288 }
+        if page.imageName == "coffee_pot" { return 420 }
+        if page.imageName == "flower_character" { return 530 }
+        return page.imageAlignment == .center ? 520 : 510
+    }
+
+    private var imageFrameAlignment: Alignment {
+        switch page.imageAlignment {
+        case .leading: return .leading
+        case .trailing: return .trailing
+        default: return .center
+        }
+    }
+
+    private var horizontalPaddingEdge: Edge.Set {
+        switch page.imageAlignment {
+        case .leading: return .leading
+        case .trailing: return .trailing
+        default: return []
+        }
+    }
+
+    private var horizontalPaddingValue: CGFloat {
+        if page.imageName == "plant_character" { return -243 }
+        if page.imageName == "oud" { return -40 }
+        if page.imageName == "bottle_character" { return -50 }
+        if page.imageName == "coffee_pot" { return -70 }
+        if page.imageName == "flower_character" { return 550 }
+        return page.imageAlignment == .center ? 0 : -260
+    }
+}
+
+// MARK: - Previews
+
+#Preview("Onboarding Flow") {
     OnboardingView { }
 }
 
+#Preview("Single Page") {
+    ZStack {
+        OnboardingPageView(page: .all[1]) { }
+    }
+    .environment(\.layoutDirection, .rightToLeft)
+}
