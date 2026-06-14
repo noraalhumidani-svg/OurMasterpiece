@@ -29,11 +29,13 @@ enum APIConfig {
         case registerProfile
         case getProfile(userId: String?)
         case updateProfile
+        case deleteProfile
         // Spots
         case addSpot
         case nearbySpots(lat: Double, lng: Double, radius: Double)
         case getSpot(spotId: String)
         case uploadImage
+        case deleteSpot
         // Visits
         case visitSpot
         // Friends
@@ -65,6 +67,10 @@ enum APIConfig {
             case .rejectInvite:                  return "reject-invite"
             case .deleteFriend:                  return "delete-friend"
             case .leaderboard(let period):       return "leaderboard?period=\(period.rawValue)"
+            case .deleteProfile:
+                return "delete-account"
+            case .deleteSpot:
+                return "delete-spot"
             }
         }
 
