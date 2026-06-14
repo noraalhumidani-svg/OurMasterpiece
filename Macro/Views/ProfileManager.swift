@@ -72,6 +72,19 @@ class ProfileManager: ObservableObject {
         }
     }
 
+    func deleteAccount() async {
+        isLoading = true
+        error     = nil
+        defer { isLoading = false }
+
+        do {
+            
+     try await ProfileService.shared.deleteAccount()
+            
+        } catch {
+            self.error = error.localizedDescription
+        }
+    }
     func updateProfile(displayName: String? = nil, avatarUrl: String? = nil, bio: String? = nil) async {
         isLoading = true
         error     = nil

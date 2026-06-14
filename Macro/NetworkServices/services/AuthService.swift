@@ -25,8 +25,9 @@ class AuthService {
 
         try await supabase.auth.signInWithIdToken(
             credentials: .init(provider: .apple, idToken: idToken)
+ 
         )
-
+//        print(idToken)
         // Save full name on first sign-in — Apple only sends it once
         if let fullName = credential.fullName {
             let name = [fullName.givenName, fullName.middleName, fullName.familyName]
