@@ -10,7 +10,13 @@ import SwiftUI
 import SwiftUI
 
 extension Font {
-    
+
+    static let appHeroTitle = Font.custom(
+        "ThmanyahSerifText-Black",
+        size: 64,
+        relativeTo: .largeTitle
+    )
+
     static let appLargeTitle = Font.custom(
         "ThmanyahSerifText-Black",
         size: 34,
