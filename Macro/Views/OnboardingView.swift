@@ -49,6 +49,8 @@ struct OnboardingView: View {
                     .foregroundColor(.primary)
                     .font(.appCallout)
             }
+            .opacity(currentIndex == 0 ? 0 : 1)
+            .disabled(currentIndex == 0)
 
             HStack(spacing: 4) {
                 ForEach(0..<pages.count, id: \.self) { index in
@@ -80,12 +82,13 @@ struct OnboardingPageView: View {
         ZStack(alignment: .bottom) {
             VStack(alignment: .leading, spacing: 16) {
                 Text(page.title)
-                    .font(page.imageName == "plant_character" ? .appHeroTitle : .appLargeTitle)
+                    .font(titleFont)
                     .foregroundColor(.accent)
                     .multilineTextAlignment(titleTextAlignment)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.5)
                     .frame(maxWidth: .infinity, alignment: titleFrameAlignment)
-                    .padding(.leading, page.imageName == "flower_character" ? 80 : 24)
-                    .padding(.trailing, 20)
+                    .padding(.horizontal, 24)
                     .padding(.top, 16)
 
                 if !page.subtitle.isEmpty {
@@ -130,6 +133,14 @@ struct OnboardingPageView: View {
 
     private var titleFrameAlignment: Alignment { .leading }
 
+    private var titleFont: Font {
+        switch page.imageName {
+        case "plant_character": return .appHeroTitle
+        case "flower_character": return .appTitle
+        default: return .appLargeTitle
+        }
+    }
+
     private var subtitleLeadingPadding: CGFloat {
         switch page.imageName {
         case "flower_character": return 80
@@ -161,7 +172,7 @@ struct OnboardingPageView: View {
         if page.imageName == "plant_character" { return 497 }
         if page.imageName == "oud" { return 286 }
         if page.imageName == "bottle_character" { return 257 }
-        if page.imageName == "flower_character" { return 550 }
+        if page.imageName == "flower_character" { return 350 }
         if page.imageName == "coffee_pot" { return 420 }
         return page.imageAlignment == .center ? 520 : 510
     }
@@ -171,7 +182,7 @@ struct OnboardingPageView: View {
         if page.imageName == "oud" { return 409 }
         if page.imageName == "bottle_character" { return 288 }
         if page.imageName == "coffee_pot" { return 420 }
-        if page.imageName == "flower_character" { return 530 }
+        if page.imageName == "flower_character" { return 337 }
         return page.imageAlignment == .center ? 520 : 510
     }
 
@@ -196,7 +207,7 @@ struct OnboardingPageView: View {
         if page.imageName == "oud" { return -40 }
         if page.imageName == "bottle_character" { return -50 }
         if page.imageName == "coffee_pot" { return -70 }
-        if page.imageName == "flower_character" { return 550 }
+        if page.imageName == "flower_character" { return 0 }
         return page.imageAlignment == .center ? 0 : -260
     }
 }
