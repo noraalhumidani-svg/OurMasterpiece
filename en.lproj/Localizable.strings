@@ -1,0 +1,66 @@
+/* 
+  Localizable.strings
+  Macro
+
+  Created by aisha alh on 28/12/1447 AH.
+  
+*/
+"page1_title"    = "Marreet";
+"page1_subtitle" = "Passed by somewhere amazing?";
+
+"page2_title"    = "Not every place is\nmeant to be shared";
+"page2_subtitle" = "Some spots deserve to stay a secret -\njust between you and you.";
+
+"page3_title"    = "Your own\nprivate map";
+"page3_subtitle" = "Collect your favorite places,\naway from the noise.";
+
+"page4_title"    = "Share with the ones\nwho deserve it";
+"page4_subtitle" = "Keep your places to yourself, or share\nthem with the ones who get it.";
+
+"page5_title"    = "Your map is\nwaiting";
+"page5_subtitle" = "Drop your first pin.";
+"onboarding_next"  = "Next";
+"onboarding_start" = "Start";
+"onboarding_skip"  = "Skip";
+// UserProfile
+"profile_spots"          = "Spots";
+"profile_friends"        = "Friends";
+"profile_badges"         = "Badges";
+"profile_share"          = "Share Profile";
+"profile_signout"        = "Sign Out";
+"profile_delete"         = "Delete Account";
+"profile_delete_title"   = "Delete Account?";
+"profile_delete_confirm" = "This action cannot be undone.";
+"profile_cancel"         = "Cancel";
+"profile_delete_btn"     = "Delete";
+"profile_name_field"     = "Name";
+
+// SignIn
+"signin_title"           = "Marreet";
+"signin_subtitle"        = "Discover and share the best spots around you.";
+"signin_footer"          = "Join your friends and explore hidden gems nearby.";
+
+// FriendsSheet
+"friends_search"         = "Search a friend";
+"friends_your"           = "Your Friends";
+"friends_added_me"       = "Added Me";
+"friends_your_requests"  = "Your Requests";
+"friends_empty"          = "No friends yet";
+"friends_no_pending"     = "No pending requests";
+"friends_no_outgoing"    = "No outgoing requests";
+"friends_add_title"      = "Add a Friend";
+"friends_add_placeholder"= "User ID";
+"friends_add_send"       = "Send";
+"friends_add_cancel"     = "Cancel";
+"friends_add_message"    = "Paste your friend's User ID";
+
+// AddSpot
+"spot_place_name"        = "Place name";
+"spot_description"       = "Type what you think...";
+"spot_share_with"        = "Share with";
+"spot_post"              = "Post";
+"spot_loading"     = "Loading...";
+"spot_unknown"     = "Unknown";
+"spot_error_title" = "Error";
+"friends_count" = "%d Friends";
+"friends_btn" = "Friends";

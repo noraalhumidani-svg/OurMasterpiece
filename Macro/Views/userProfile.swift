@@ -7,76 +7,106 @@
 
 import SwiftUI
 
-
 struct UserProfile: View {
-    
+
     @EnvironmentObject var flowManager: AppFlowManager
-    
     @Environment(\.dismiss) var dismiss
     @StateObject private var vm = UserProfileVM()
+
     @State private var isEditing = false
     @State private var showDeleteAlert = false
 
     var body: some View {
         ZStack(alignment: .leading) {
             VStack(spacing: 20) {
+
+                // HEADER
                 ZStack {
                     Color("PrimaryColor")
                         .opacity(0.5)
                         .frame(height: 220)
                         .clipShape(CurveShape())
                         .ignoresSafeArea(edges: .top)
+
                     ProfileButton(avatarURL: vm.avatarUrl) { }
                         .frame(width: 50, height: 50)
                         .scaleEffect(3)
                         .offset(y: 33)
                 }
 
+                // NAME + USERNAME
                 VStack(spacing: 2) {
                     HStack(spacing: 8) {
+
                         if isEditing {
                             TextField("Name", text: $vm.displayName)
                                 .font(.appTitle2.bold())
                                 .multilineTextAlignment(.center)
                                 .onSubmit {
                                     isEditing = false
-                                    Task { await vm.updateDisplayName(vm.displayName) }
+                                    Task {
+                                        await vm.updateDisplayName(vm.displayName)
+                                    }
                                 }
                         } else {
-                            Text(vm.displayName).font(.appTitle2.bold())
+                            Text(vm.displayName)
+                                .font(.appTitle2.bold())
                         }
-                        Button { isEditing.toggle() } label: {
-                            Image(systemName: "pencil").foregroundStyle(.gray)
+
+                        Button {
+                            isEditing.toggle()
+                        } label: {
+                            Image(systemName: "pencil")
+                                .foregroundStyle(.gray)
                         }
                     }
-                    Text("@\(vm.username)").font(.appSubheadline).foregroundStyle(.gray)
+
+                    Text("@\(vm.username)")
+                        .font(.appSubheadline)
+                        .foregroundStyle(.gray)
                 }
 
+                // STATS
                 HStack(spacing: 40) {
-                    ForEach([
-                        ("\(vm.spotsCount)", "Spots"),
-                        ("\(vm.friendsCount)", "Friends"),
-                        ("0", "Badges")
-                    ], id: \.0) { val, label in
-                        VStack(spacing: 4) {
-                            Text(val).font(.appTitle2.bold())
-                            Text(label).font(.appCaption).foregroundStyle(.gray)
-                        }
+
+                    VStack(spacing: 4) {
+                        Text("\(vm.spotsCount)")
+                            .font(.appTitle2.bold())
+                        Text(LocalizedStringKey("profile_spots"))
+                            .font(.appCaption)
+                            .foregroundStyle(.gray)
+                    }
+
+                    VStack(spacing: 4) {
+                        Text("\(vm.friendsCount)")
+                            .font(.appTitle2.bold())
+                        Text(LocalizedStringKey("profile_friends"))
+                            .font(.appCaption)
+                            .foregroundStyle(.gray)
+                    }
+
+                    VStack(spacing: 4) {
+                        Text("0")
+                            .font(.appTitle2.bold())
+                        Text(LocalizedStringKey("profile_badges"))
+                            .font(.appCaption)
+                            .foregroundStyle(.gray)
                     }
                 }
 
                 Spacer()
-                // MARK: Actions (Sign out + Delete)
+
+                // ACTIONS
                 VStack(spacing: 12) {
 
                     Button {
                         Task {
                             try? await AuthService.shared.signOut()
-//                            dismiss()
                             flowManager.signOut()
                         }
                     } label: {
-                        Text("Sign Out").font(.appBody)
+                        Text(LocalizedStringKey("profile_signout"))
+                            .font(.appBody)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(.thinMaterial)
@@ -86,7 +116,8 @@ struct UserProfile: View {
                     Button {
                         showDeleteAlert = true
                     } label: {
-                        Text("Delete Account").font(.appBody)
+                        Text(LocalizedStringKey("profile_delete"))
+                            .font(.appBody)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .foregroundStyle(.red)
@@ -99,29 +130,36 @@ struct UserProfile: View {
             }
         }
 
-        // MARK: Delete Confirmation
-        .alert("Delete Account?", isPresented: $showDeleteAlert) {
-            Button("Cancel", role: .cancel) { }
+        // DELETE ALERT
+        .alert(
+            LocalizedStringKey("profile_delete"),
+            isPresented: $showDeleteAlert
+        ) {
 
-            Button("Delete", role: .destructive) {
+            Button(role: .cancel) {
+                Text(LocalizedStringKey("profile_cancel"))
+            }
+
+            Button(role: .destructive) {
                 Task {
                     await vm.deleteAccount()
-
                     dismiss()
                     flowManager.deleteAccount()
-
                 }
+            } label: {
+                Text(LocalizedStringKey("profile_delete_btn"))
             }
+
         } message: {
-            Text("This action cannot be undone.")
+            Text(LocalizedStringKey("profile_delete_confirm"))
         }
 
+        // LOAD
         .task {
             await vm.loadProfileIfNeeded()
         }
     }
 }
-
 
 struct CurveShape: Shape {
     func path(in rect: CGRect) -> Path {

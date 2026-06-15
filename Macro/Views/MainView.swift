@@ -129,8 +129,8 @@ struct MainView: View {
                     .allowsHitTesting(false)
 
                 Image(systemName: "plus")
-                    .foregroundColor(.black)
-                    .font(.appTitle2)
+                    .foregroundColor(.white)
+//                    .font(.appTitle2)
             }
         }
         .frame(maxWidth: .infinity, alignment: .trailing)

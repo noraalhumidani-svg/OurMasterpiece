@@ -34,18 +34,18 @@ struct FriendsSheetView: View {
         ZStack {
             ScrollView {
                 VStack(spacing: 16) {
-                    Text("\(friendshipVM.friendsCount) friends")
+                    Text(String(format:NSLocalizedString("friends_count", comment: ""),friendshipVM.friendsCount))
                         .font(.appLargeTitle).fontWeight(.bold)
 
                     HStack {
-                        GlassTextField(text: $searchQuery, hint: "Search a friend", type: .search)
+                        GlassTextField(text: $searchQuery, hint: NSLocalizedString("friends_search", comment: ""), type: .search)
                         ZStack {
                             GlassButton()
                                 .allowsHitTesting(false)
 
                             Image(systemName: "plus")
-                                .foregroundColor(.black)
-                                .font(.appTitle2)
+                                .foregroundColor(.white)
+//                                .font(.appTitle2)
                         }
                         .onTapGesture {
                             showAddFriend = true
@@ -67,10 +67,10 @@ struct FriendsSheetView: View {
                         }
 
                         // ── Your Friends ──────────────────────────────────────
-                        SectionHeader(title: "Your Friends")
+                        SectionHeader(title: NSLocalizedString("friends_your", comment: ""))
 
                         if !friendshipVM.isLoading && filteredFriends.isEmpty {
-                            EmptyStateText(message: "No friends yet")
+                            EmptyStateText(message:  NSLocalizedString("friends_no_outgoing", comment: ""))
                         } else {
                             ForEach(filteredFriends) { friend in
                                 FriendRow(
@@ -87,12 +87,12 @@ struct FriendsSheetView: View {
                                 }
                             }
                         }
-
+                        
                         // ── Added Me ──────────────────────────────────────────
-                        SectionHeader(title: "Added Me")
+                        SectionHeader(title: NSLocalizedString("friends_added_me", comment: ""))
 
                         if !friendshipVM.isLoading && filteredPending.isEmpty {
-                            EmptyStateText(message: "No pending requests")
+                            EmptyStateText(message:NSLocalizedString("friends_no_pending", comment: ""))
                         } else {
                             ForEach(filteredPending) { friend in
                                 FriendRow(
@@ -112,10 +112,10 @@ struct FriendsSheetView: View {
                         }
 
                         // ── Your Requests ─────────────────────────────────────
-                        SectionHeader(title: "Your Requests")
+                        SectionHeader(title:NSLocalizedString("friends_your_requests", comment: ""))
 
                         if !friendshipVM.isLoading && filteredInvites.isEmpty {
-                            EmptyStateText(message: "No outgoing requests")
+                            EmptyStateText(message: NSLocalizedString("friends_your_requests", comment: ""))
                         } else {
                             ForEach(filteredInvites) { friend in
                                 FriendRow(
@@ -173,9 +173,9 @@ private struct AddFriendOverlay: View {
 
             // ── Title ─────────────────────────────────────────────────────────
             VStack(spacing: 4) {
-                Text("Add a Friend")
+                Text( NSLocalizedString("friends_add_title", comment: ""))
                     .font(.appTitle2).fontWeight(.bold)
-                Text("Enter your friend's username")
+                Text(NSLocalizedString("friends_add_message", comment: ""))
                     .font(.appCaption)
                     .foregroundStyle(.secondary)
             }
@@ -221,7 +221,7 @@ private struct AddFriendOverlay: View {
 
             // ── Buttons ───────────────────────────────────────────────────────
             HStack(spacing: 12) {
-                Button("Cancel") {
+                Button(NSLocalizedString("friends_add_cancel", comment: "")) {
                     username    = ""
                     localError  = ""
                     vm.error    = nil
@@ -238,7 +238,7 @@ private struct AddFriendOverlay: View {
                         if isSending {
                             ProgressView().tint(.white)
                         } else {
-                            Text("Send")
+                            Text(NSLocalizedString("friends_add_send", comment: ""))
                                 .fontWeight(.semibold)
                                 .foregroundStyle(.white)
                         }

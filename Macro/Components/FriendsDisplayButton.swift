@@ -18,7 +18,7 @@ struct FriendsDisplayButton:View {
                     .font(.appSubheadline)
                     .foregroundStyle(.black)
                 //will be adjusted later /(friendsCount)
-                Text("Friends").font(.appSubheadline)
+                Text("friends_btn").font(.appSubheadline)
                     .foregroundStyle(.black)
                     
             }

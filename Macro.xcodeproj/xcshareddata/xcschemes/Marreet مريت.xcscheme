@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "813B16122FB1B50C00BE82DF"
-               BuildableName = "Macro.app"
+               BuildableName = "Marreet &#x645;&#x631;&#x64a;&#x62a;.app"
                BlueprintName = "Macro"
                ReferencedContainer = "container:Macro.xcodeproj">
             </BuildableReference>
@@ -58,6 +58,7 @@
       buildConfiguration = "Debug"
       selectedDebuggerIdentifier = "Xcode.DebuggerFoundation.Debugger.LLDB"
       selectedLauncherIdentifier = "Xcode.DebuggerFoundation.Launcher.LLDB"
+      language = "en"
       launchStyle = "0"
       useCustomWorkingDirectory = "NO"
       ignoresPersistentStateOnLaunch = "NO"
@@ -69,7 +70,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "813B16122FB1B50C00BE82DF"
-            BuildableName = "Macro.app"
+            BuildableName = "Marreet &#x645;&#x631;&#x64a;&#x62a;.app"
             BlueprintName = "Macro"
             ReferencedContainer = "container:Macro.xcodeproj">
          </BuildableReference>
@@ -86,7 +87,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "813B16122FB1B50C00BE82DF"
-            BuildableName = "Macro.app"
+            BuildableName = "Marreet &#x645;&#x631;&#x64a;&#x62a;.app"
             BlueprintName = "Macro"
             ReferencedContainer = "container:Macro.xcodeproj">
          </BuildableReference>

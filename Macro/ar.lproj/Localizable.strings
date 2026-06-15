@@ -1,0 +1,70 @@
+/*
+  Localizable.strings
+  Macro
+
+  Created by aisha alh on 28/12/1447 AH.
+  
+*/
+"page1_title"    = "مريـــت";
+"page1_subtitle" = "بمكان رهيب؟";
+
+"page2_title"    = "مو كل مكان يستحق\nالمشاركة";
+"page2_subtitle" = "بعض الأماكن تستحق تبقى\nسر بينك وبين نفسك.";
+
+"page3_title"    = "خريطتك الخاصة";
+"page3_subtitle" = "اجمع أماكنك المفضل\nبعيداً عن الزحمة.";
+
+"page4_title"    = "شاركها مع اللي\nيستاهلون";
+"page4_subtitle" = "احتفظ بأماكنك لنفسك أو\nشاركها مع الي يستاهل.";
+
+"page5_title"    = "خريطتك تنتظرك";
+"page5_subtitle" = "ابدأ أول دبوس في\nخريطتك.";
+
+"onboarding_next"  = "التالي";
+"onboarding_start" = "ابدأ";
+"onboarding_skip"  = "تخطى";
+// UserProfile
+"profile_spots"          = "أماكني";
+"profile_friends"        = "الأصحاب";
+"profile_badges"         = "الشارات";
+"profile_share"          = "شارك حسابك";
+"profile_signout"        = "تسجيل الخروج";
+"profile_delete"         = "حذف الحساب";
+"profile_delete_title"   = "حذف الحساب؟";
+"profile_delete_confirm" = "هذا الإجراء لا يمكن التراجع عنه.";
+"profile_cancel"         = "إلغاء";
+"profile_delete_btn"     = "حذف";
+"profile_name_field"     = "الاسم";
+
+// SignIn
+"signin_title"           = "Marreet";
+"signin_subtitle"        = "اكتشف وشارك أحسن الأماكن حواليك.";
+"signin_footer"          = "انضم لأصحابك واكتشف أماكن خفية قريبة منك.";
+
+// FriendsSheet
+"friends_search"         = "دور على صاحب";
+"friends_your"           = "أصحابك";
+"friends_added_me"       = "أضافوني";
+"friends_your_requests"  = "طلباتك";
+"friends_empty"          = "ما في أصحاب بعد";
+"friends_no_pending"     = "ما في طلبات";
+"friends_no_outgoing"    = "ما في طلبات مرسلة";
+"friends_add_title"      = "أضف صاحب";
+"friends_add_placeholder"= "User ID";
+"friends_add_send"       = "إرسال";
+"friends_add_cancel"     = "إلغاء";
+"friends_add_message"    = "الصق الـ User ID لصاحبك";
+
+// AddSpot
+"spot_place_name"        = "اسم المكان";
+"spot_description"       = "وش رأيك بالمكان؟";
+"spot_share_with"        = "شاركه مع";
+"spot_post"              = "نشر";
+"add_spot_title"           ="اضافة مكان";
+
+"spot_loading"     = "جاري التحميل...";
+"spot_unknown"     = "مجهول";
+"spot_error_title" = "خطأ";
+"friends_count" = "%d أصحاب";
+"friends_btn" = "الأصحاب";
+
