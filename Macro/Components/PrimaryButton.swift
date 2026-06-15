@@ -8,8 +8,9 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action:
             action) {
-            Text(buttonLabel)
-                .frame(maxWidth: width ?? .infinity, maxHeight: 44).font(.appBody)
+            Text(buttonLabel)   .padding(.vertical, 8)
+                .frame(maxWidth: width ?? .infinity,)
+                .font(.appBody)
         }
         .buttonStyle(.borderedProminent)
     }

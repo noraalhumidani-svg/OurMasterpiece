@@ -43,66 +43,59 @@ struct PinShape: Shape {
     }
 }
 
-
 struct SpotPin: View {
-    var imageName: String? = nil
+    var avatarURL: String?      // ← URL string, optional
     var isMyPin: Bool = false
     var action: () -> Void = {}
 
     var body: some View {
-        Button(action: action){
+        Button(action: action) {
             ZStack(alignment: .top) {
-                
+
                 if isMyPin {
                     PinShape()
                         .fill(Color("PrimaryColor"))
                         .frame(width: 39, height: 48)
-                    
                 } else {
-                    
                     PinShape()
                         .fill(.ultraThinMaterial)
                         .frame(width: 39, height: 48)
-                    
-                    
-                    
                     PinShape()
                         .fill(Color(.systemGray3).opacity(0.4))
                         .frame(width: 39, height: 48)
-                    
-                    
                     PinShape()
                         .stroke(Color.white.opacity(0.2), lineWidth: 1)
                         .frame(width: 39, height: 48)
-                    
                 }
-                
-                //inner circle that will contain avatar later
+
                 Circle()
                     .fill(Color.yellow)
                     .frame(width: 30, height: 30)
                     .overlay {
-                        if let imageName {
-                            Image(imageName)
-                                .resizable()
-                                .scaledToFill()
-                                .clipShape(Circle())
+                        if let urlString = avatarURL,
+                           let url = URL(string: urlString) {
+                            AsyncImage(url: url) { phase in
+                                switch phase {
+                                case .success(let image):
+                                    image
+                                        .resizable()
+                                        .scaledToFill()
+                                        .clipShape(Circle())
+                                default:
+                                    // Show fallback while loading or on error
+                                    Image(systemName: "person.fill")
+                                        .foregroundStyle(.white)
+                                        .font(.appTitle)
+                                }
+                            }
                         } else {
                             Image(systemName: "person.fill")
-                                .foregroundStyle(isMyPin ? Color.white : Color.white)
+                                .foregroundStyle(.white)
                                 .font(.appTitle)
                         }
                     }
-                
                     .padding(.top, 5)
-                
             }
         }
     }
-}
-#Preview {
-    HStack(spacing: 20) {
-           SpotPin(isMyPin: true)
-           SpotPin(isMyPin: false)
-       }
 }

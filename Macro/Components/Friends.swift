@@ -11,6 +11,7 @@ import SwiftUI
 struct FriendRow: View {
     let name: String
     let isFriend: Bool
+    let friendIcon: String
     let onAccept: () -> Void
     
     let onDelete: () -> Void
@@ -18,12 +19,17 @@ struct FriendRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Circle()
-                .fill(Color.purple)
+                .fill([
+                    Color("PrimaryColor"),
+                    Color("GreenColor"),
+                    Color("PurpleColor")
+                ].randomElement()!)
                 .frame(width: 50, height: 50)
                 .overlay(
-                    Image(systemName: "triangle.fill")
-                        .foregroundColor(.white)
-                        .font(.appBody)
+//                    Image(friendIcon)
+//                        .foregroundColor(.white)
+//                        .font(.appBody)
+                    Avatar(imageUrl: friendIcon, size: 48)
                 )//replace with avatar compnent
 
             Text(name)
@@ -59,7 +65,7 @@ struct FriendRow: View {
 #Preview {
     FriendRow(
         name: "Name",
-        isFriend: false,
+        isFriend: false, friendIcon: "",
         onAccept: {},
         
         onDelete: {}

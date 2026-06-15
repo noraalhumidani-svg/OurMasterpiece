@@ -76,6 +76,7 @@ struct FriendsSheetView: View {
                                 FriendRow(
                                     name    : friend.profile.displayName ?? friend.profile.username,
                                     isFriend: true,
+                                    friendIcon :friend.profile.avatarUrl ?? "",
                                     onAccept: {},
                                     onDelete: {
                                         Task { await friendshipVM.deleteFriend(friendshipId: friend.friendshipId) }
@@ -96,7 +97,7 @@ struct FriendsSheetView: View {
                             ForEach(filteredPending) { friend in
                                 FriendRow(
                                     name    : friend.requester.displayName ?? friend.requester.username,
-                                    isFriend: false,
+                                    isFriend: false, friendIcon :  friend.requester.avatarUrl ?? "",
                                     onAccept: {
                                         Task { await friendshipVM.acceptInvite(friendshipId: friend.id) }
                                     },
@@ -120,6 +121,7 @@ struct FriendsSheetView: View {
                                 FriendRow(
                                     name    : friend.addressee.displayName ?? friend.addressee.username,
                                     isFriend: true,
+                                    friendIcon: friend.addressee.avatarUrl ?? "",
                                     onAccept: {},
                                     onDelete: {
                                         Task { await friendshipVM.cancelInvite(friendshipId: friend.id) }

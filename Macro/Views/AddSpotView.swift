@@ -29,7 +29,7 @@ struct AddSpotView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 8)
 
-                ShareWith(users: [])
+//                ShareWith(users: [])
 
                 // post button
                 if vm.isLoading {
@@ -53,7 +53,7 @@ struct AddSpotView: View {
         }
         .onChange(of: vm.isSuccess) { _, success in
             if success { dismiss() }
-        }
+        } .navigationTitle("Add A Spot")
     }
 }
 #Preview {

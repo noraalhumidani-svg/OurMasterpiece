@@ -54,12 +54,33 @@ struct MainView: View {
 
     private var mapLayer: some View {
         Map(position: $position) {
+            
             ForEach(vm.spots) { spot in
+//                let _ = print(
+//                       "Spot:",
+//                       spot.id,
+//                       "owner:",
+//                       spot.owner as Any,
+//                       "avatar:",
+//                       spot.owner?.avatarUrl as Any
+//                   )
+
                 Annotation("", coordinate: CLLocationCoordinate2D(
                     latitude : spot.latitude,
                     longitude: spot.longitude
-                )) {
-                    SpotPin(isMyPin: spot.ownerId == profileManager.currentProfile?.profile.id) {
+                    
+                    
+                )
+                ) {
+                    
+                    
+//                    SpotPin(
+//                        imageName: spot.owner?.avatarUrl ?? "",
+//                        isMyPin: spot.ownerId == profileManager.currentProfile?.profile.id)
+                    SpotPin(
+                        avatarURL: spot.ownerAvatarUrl,  // ← not spot.owner?.avatarUrl
+                        isMyPin  : spot.ownerId == profileManager.currentProfile?.profile.id
+                    ) {
                         vm.selectedSpot = spot
                         showSpotDetails = true
                     }
@@ -99,16 +120,23 @@ struct MainView: View {
     // ── Bottom bar ────────────────────────────────────────────────────────────
 
     private var bottomBar: some View {
-        ZStack {
-            GlassButton()  .allowsHitTesting(false)
-            Image(systemName: "plus")
-                .foregroundColor(.black)
-                .font(.appTitle2)
-                .onTapGesture { showAddPost = true }
+        
+        Button {
+            showAddPost = true
+        } label: {
+            ZStack {
+                GlassButton()
+                    .allowsHitTesting(false)
+
+                Image(systemName: "plus")
+                    .foregroundColor(.black)
+                    .font(.appTitle2)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .trailing)
         .padding(.trailing, 27)
         .padding(.bottom, 35)
+
     }
 }
 
