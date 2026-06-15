@@ -43,7 +43,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		BFDEB7612FD1607600641E58 /* Exceptions for "Macro" folder in "Macro" target */ = {
+		BFD270872FDFFAD900611420 /* Exceptions for "Macro" folder in "Macro" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -56,7 +56,7 @@
 		813B16152FB1B50C00BE82DF /* Macro */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				BFDEB7612FD1607600641E58 /* Exceptions for "Macro" folder in "Macro" target */,
+				BFD270872FDFFAD900611420 /* Exceptions for "Macro" folder in "Macro" target */,
 			);
 			path = Macro;
 			sourceTree = "<group>";

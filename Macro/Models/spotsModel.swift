@@ -84,3 +84,9 @@ struct AddSpotResponse: Codable {
 struct NearbySpotsResponse: Codable {
     let spots: [NearbySpot]
 }
+
+// ── Upload ────────────────────────────────────────────────────────────────────
+
+struct UploadResponse: Codable {
+    let url: String
+}
