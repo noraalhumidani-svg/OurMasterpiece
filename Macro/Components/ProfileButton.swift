@@ -15,7 +15,7 @@ struct ProfileButton: View {
         Button(action: action) {
             Circle()
                 .fill(Color("AccentColor"))
-                .frame(width: 53, height: 53)
+                .frame(width: 48, height: 48)
                 .overlay {
                     if let avatarURL = avatarURL, !avatarURL.isEmpty {
                         AsyncImage(url: URL(string: avatarURL)) { phase in
@@ -24,7 +24,7 @@ struct ProfileButton: View {
                                 image
                                     .resizable()
                                     .scaledToFill()
-                                    .frame(width: 53, height: 53)
+                                    .frame(width: 48, height: 48)
                                     .clipShape(Circle())
                             case .failure, .empty:
                                 Image(systemName: "person.fill")

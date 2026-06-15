@@ -21,6 +21,7 @@ class AddSpotVM: NSObject, ObservableObject {
         @Published var error     : String? = nil
         @Published var currentLocation: CLLocation? = nil
     
+    
     private let locationManager = CLLocationManager()
     
     override init() {

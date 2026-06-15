@@ -21,7 +21,7 @@ class SpotDetailsVM: ObservableObject {
         defer { isLoading = false }
 
         do {
-            print("getting the spots")
+            
             let response = try await service.getSpot(spotId: spotId)
             spot         = response.spot
             visitCount   = response.visitCount

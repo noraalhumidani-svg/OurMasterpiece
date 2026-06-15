@@ -9,88 +9,79 @@ import MapKit
 import CoreLocation
 import Combine
 import Supabase
+import Foundation
+import MapKit
+import CoreLocation
+import Supabase
+
 @MainActor
 class MainVM: NSObject, ObservableObject {
-    @Published var spots: [Spot] = []
-    @Published var selectedSpot: Spot? = nil
-    @Published var currentUserId: String = ""
-    @Published var isLoading = false
-    @Published var currentLocation: CLLocation? = nil
-    
+
+    @Published var spots          : [NearbySpot] = []   // ← NearbySpot
+    @Published var selectedSpot   : NearbySpot?  = nil  // ← NearbySpot
+    @Published var currentUserId  : String        = ""
+    @Published var isLoading      : Bool          = false
+    @Published var currentLocation: CLLocation?   = nil
+
     private let locationManager = CLLocationManager()
-    
+
     override init() {
         super.init()
         setupLocationManager()
     }
-    
+
     private func setupLocationManager() {
         locationManager.delegate = self
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         locationManager.requestWhenInUseAuthorization()
     }
-    // On Appear
+
     func onAppear() async {
         await getCurrentUser()
-        requestLocation()
-//        await fetchNearbySpots()
-        func onAppear() async {
-            await getCurrentUser()
-            requestLocation()
-        }
+        requestLocation() // triggers didUpdateLocations → fetchNearbySpots
     }
 
-    //Get current user
     func getCurrentUser() async {
         let user = try? await AuthService.shared.supabase.auth.currentUser
         currentUserId = user?.id.uuidString ?? ""
     }
 
-    // Fetch nearby spots
     func fetchNearbySpots() async {
         isLoading = true
+        defer { isLoading = false }
         do {
             let lat = currentLocation?.coordinate.latitude  ?? 24.7136
             let lng = currentLocation?.coordinate.longitude ?? 46.6753
             spots = try await SpotService.shared.getNearbySpots(lat: lat, lng: lng)
+            print("Fetched \(spots.count) spots")
+            spots.forEach { print("  \($0.title) | imageUrl: \($0.imageUrl ?? "nil") | ownerAvatar: \($0.ownerAvatarUrl ?? "nil")") }
         } catch {
             print("Error fetching spots: \(error.localizedDescription)")
         }
-        isLoading = false
     }
-    
+
     func refresh() async {
         await fetchNearbySpots()
     }
-    
+
     func requestLocation() {
         locationManager.requestWhenInUseAuthorization()
         locationManager.startUpdatingLocation()
     }
 }
 
-// MARK: - CLLocationManagerDelegate
 extension MainVM: CLLocationManagerDelegate {
-    func locationManager(
-        _ manager: CLLocationManager,
-        didUpdateLocations locations: [CLLocation]
-    )
-    {
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         guard let location = locations.last else { return }
-
         currentLocation = location
-
         manager.stopUpdatingLocation()
+        Task { await fetchNearbySpots() }
+    }
 
-        Task {
-            await fetchNearbySpots()
-        }
-    }
-    
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
-        print("Failed to get location: \(error.localizedDescription)")
+        print("Location error: \(error.localizedDescription)")
     }
-    
+
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         switch manager.authorizationStatus {
         case .authorizedWhenInUse, .authorizedAlways:
@@ -104,7 +95,3 @@ extension MainVM: CLLocationManagerDelegate {
         }
     }
 }
-    
-    
-    
-

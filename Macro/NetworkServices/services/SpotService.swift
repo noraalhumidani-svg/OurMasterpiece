@@ -35,11 +35,11 @@ class SpotService {
         lat    : Double,
         lng    : Double,
         radius : Double = 10000
-    ) async throws -> [Spot] {
+    ) async throws -> [NearbySpot] {          // ← NearbySpot
         let response: NearbySpotsResponse = try await client.request(
             .nearbySpots(lat: lat, lng: lng, radius: radius)
         )
-        return response.spots
+        return response.spots                 // now [NearbySpot] since NearbySpotsResponse.spots is [NearbySpot]
     }
 
     func getSpot(spotId: String) async throws -> SpotResponse {

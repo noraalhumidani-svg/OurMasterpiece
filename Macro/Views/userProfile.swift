@@ -76,22 +76,22 @@ struct UserProfile: View {
                             flowManager.signOut()
                         }
                     } label: {
-                        Text("Sign Out")
+                        Text("Sign Out").font(.appBody)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .background(.thinMaterial)
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .clipShape(RoundedRectangle(cornerRadius: 24))
                     }
 
                     Button {
                         showDeleteAlert = true
                     } label: {
-                        Text("Delete Account")
+                        Text("Delete Account").font(.appBody)
                             .frame(maxWidth: .infinity)
                             .padding()
                             .foregroundStyle(.red)
                             .background(.red.opacity(0.1))
-                            .clipShape(RoundedRectangle(cornerRadius: 12))
+                            .clipShape(RoundedRectangle(cornerRadius: 24))
                     }
                 }
                 .padding(.horizontal)
