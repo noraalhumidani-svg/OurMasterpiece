@@ -19,11 +19,14 @@ struct FriendRow: View {
     var body: some View {
         HStack(spacing: 10) {
             Circle()
-                .fill([
-                    Color("PrimaryColor"),
-                    Color("GreenColor"),
-                    Color("PurpleColor")
-                ].randomElement()!)
+                .fill(
+//                    [
+//                    Color("PrimaryColor"),
+//                    Color("GreenColor"),
+//                    Color("PurpleColor")
+//                ].randomElement()!
+                    Color.yellow
+                )
                 .frame(width: 50, height: 50)
                 .overlay(
 //                    Image(friendIcon)
