@@ -37,12 +37,12 @@ struct SpotDetailsView: View {
                             .foregroundColor(.secondary)
                     }
                     Spacer()
-                    ZStack {
-                        CircularGlassButtonComponent()
-                        Image(systemName: "mappin.and.ellipse")
-                            .foregroundColor(.black)
-                            .font(.appTitle2)
-                    }
+//                    ZStack {
+//                        CircularGlassButtonComponent()
+//                        Image(systemName: "mappin.and.ellipse")
+//                            .foregroundColor(.black)
+//                            .font(.appTitle2)
+//                    }
                 }
                 
                 // Message content

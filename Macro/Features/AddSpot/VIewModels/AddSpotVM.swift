@@ -1,65 +1,93 @@
-//
-//  AddSpotVM.swift
-//  Macro
-//
-//  Created by Nora Abdullah Alhumaydani on 22/12/1447 AH.
-//
+// AddSpotVM.swift
+
 import Foundation
 import UIKit
 import CoreLocation
 import Combine
-//import Supabase
+
 @MainActor
 class AddSpotVM: NSObject, ObservableObject {
-        @Published var title          = ""
-        @Published var message        = ""
-        @Published var selectedImage  : UIImage? = nil
-        @Published var visibility: VisibilityMode = .friends
-        @Published var selectedFriends: [String] = []
-        @Published var isLoading = false
-        @Published var isSuccess = false
-        @Published var error     : String? = nil
-        @Published var currentLocation: CLLocation? = nil
-    
-    
+
+    @Published var title             = ""
+    @Published var message           = ""
+    @Published var selectedImage     : UIImage?       = nil
+    @Published var visibility        : VisibilityMode = .friends
+    @Published var selectedFriendIDs : Set<UUID>      = []   // UUID from ShareUser
+    @Published var isLoading         = false
+    @Published var isLoadingFriends  = false
+    @Published var isSuccess         = false
+    @Published var error             : String?        = nil
+    @Published var currentLocation   : CLLocation?    = nil
+
+    // Friends loaded from API
+    @Published var friends: [FriendModel] = []
+
     private let locationManager = CLLocationManager()
-    
+
     override init() {
         super.init()
         setupLocationManager()
+        Task { await loadFriends() }
     }
-    
-    private func setupLocationManager() {
-        locationManager.delegate = self
-        locationManager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
-        locationManager.requestWhenInUseAuthorization()
+
+    // ── Load friends ──────────────────────────────────────────────────────────
+
+    func loadFriends() async {
+        isLoadingFriends = true
+        defer { isLoadingFriends = false }
+        do {
+            let response = try await FriendService.shared.getFriendsList()
+            friends = response.friends
+        } catch {
+            // Non-critical — just means custom visibility won't show friends
+            print("Failed to load friends: \(error.localizedDescription)")
+        }
     }
-    
-    
+
+    // ── Map FriendModel → ShareUser for the component ─────────────────────────
+
+    var friendsAsShareUsers: [ShareUser] {
+        friends.map { friend in
+            ShareUser(
+                id      : UUID(uuidString: friend.friendshipId) ?? UUID(),
+                name    : friend.profile.displayName ?? friend.profile.username,
+                imageUrl: friend.profile.avatarUrl ?? "",
+                profileId: friend.profile.id   // real profile UUID sent to API
+            )
+        }
+    }
+
+    // ── Selected profile IDs for API ──────────────────────────────────────────
+    // Maps selected ShareUser UUIDs back to real profile UUIDs
+
+    var selectedFriends: [String] {
+        friendsAsShareUsers
+            .filter { selectedFriendIDs.contains($0.id) }
+            .map { $0.profileId }
+    }
+
+    // ── Post spot ─────────────────────────────────────────────────────────────
+
     func postSpot() async {
         guard !title.trimmingCharacters(in: .whitespaces).isEmpty else {
             error = "Please add a place name"
             return
         }
-        
-        // Request location if we don't have it
+
         if currentLocation == nil {
             locationManager.requestLocation()
-            // Give it a moment to get location
-            try? await Task.sleep(nanoseconds: 2_000_000_000) // 2 seconds
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
         }
-        
+
         guard let location = currentLocation else {
             error = "Location not available. Please check location permissions."
             return
         }
 
         isLoading = true
+        defer { isLoading = false }
 
         do {
-            let lat = location.coordinate.latitude
-            let lng = location.coordinate.longitude
-
             var imageUrl: String? = nil
             if let image = selectedImage {
                 imageUrl = try await SpotService.shared.uploadImage(image)
@@ -67,46 +95,43 @@ class AddSpotVM: NSObject, ObservableObject {
 
             _ = try await SpotService.shared.addSpot(
                 title          : title,
-                latitude       : lat,
-                longitude      : lng,
+                latitude       : location.coordinate.latitude,
+                longitude      : location.coordinate.longitude,
                 visibilityMode : visibility,
                 message        : message.isEmpty ? nil : message,
                 imageUrl       : imageUrl,
-                visibleTo: visibility == .custom ? selectedFriends : nil
+                visibleTo      : visibility == .custom ? selectedFriends : nil
             )
 
             isSuccess = true
-
         } catch {
             self.error = error.localizedDescription
         }
+    }
 
-        isLoading = false
+    // ── Location ──────────────────────────────────────────────────────────────
+
+    private func setupLocationManager() {
+        locationManager.delegate = self
+        locationManager.desiredAccuracy = kCLLocationAccuracyNearestTenMeters
+        locationManager.requestWhenInUseAuthorization()
     }
 }
 
-// MARK: - CLLocationManagerDelegate
 extension AddSpotVM: CLLocationManagerDelegate {
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         currentLocation = locations.last
     }
-    
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         self.error = "Failed to get location: \(error.localizedDescription)"
     }
-    
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         switch manager.authorizationStatus {
-        case .authorizedWhenInUse, .authorizedAlways:
-            manager.requestLocation()
+        case .authorizedWhenInUse, .authorizedAlways: manager.requestLocation()
         case .denied, .restricted:
-            self.error = "Location access denied. Please enable location services in Settings."
-        case .notDetermined:
-            manager.requestWhenInUseAuthorization()
-        @unknown default:
-            break
+            self.error = "Location access denied. Please enable in Settings."
+        case .notDetermined: manager.requestWhenInUseAuthorization()
+        @unknown default: break
         }
     }
 }
-
-

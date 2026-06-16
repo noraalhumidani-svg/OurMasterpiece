@@ -3,39 +3,41 @@ import SwiftUI
 struct AddSpotView: View {
     @Environment(\.dismiss) var dismiss
     @StateObject private var vm = AddSpotVM()
-    @State private var showCamera = false
 
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
 
-    
                 ImageView()
                     .overlay {
                         CameraView(capturedImage: $vm.selectedImage)
                             .clipShape(RoundedRectangle(cornerRadius: 20))
                     }
 
-                // place name
-                GlassTextField(text: $vm.title, hint: NSLocalizedString("spot_place_name", comment:""))
-                               
-                               // description
-                GlassTextField(text: $vm.message, hint:NSLocalizedString( "spot_description",comment:""), type: .multiline)
+                GlassTextField(text: $vm.title, hint: "Place name")
+                GlassTextField(text: $vm.message, hint: "Type what you think...", type: .multiline)
 
-                // WILL ADD IT LATER
-//                Text("spot_share_with")
-//                    .foregroundColor(.white.opacity(0.30))
-//                    .font(.system(size: 14, weight: .medium))
-//                    .frame(maxWidth: .infinity, alignment: .leading)
-//                    .padding(.vertical, 8)
+                Text("Share with")
+                    .foregroundColor(.white.opacity(0.30))
+                    .font(.system(size: 14, weight: .medium))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.vertical, 8)
 
-//                ShareWith(users: [])
+                // ── ShareWith handles all visibility logic internally ──────────
+                if vm.isLoadingFriends {
+                    ProgressView().padding(.top, 8)
+                } else {
+                    ShareWith(
+                        users        : vm.friendsAsShareUsers,
+                        selectedIDs  : $vm.selectedFriendIDs,
+                        visibility   : $vm.visibility
+                    )
+                }
 
-                // post button
                 if vm.isLoading {
                     ProgressView()
                 } else {
-                    PrimaryButton(buttonLabel:NSLocalizedString( "spot_post",comment:"")) {
+                    PrimaryButton(buttonLabel: "Post") {
                         Task { await vm.postSpot() }
                     }
                     .disabled(vm.title.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -48,14 +50,11 @@ struct AddSpotView: View {
             }
             .padding()
         }
-        .sheet(isPresented: $showCamera) {
-            CameraView(capturedImage: $vm.selectedImage)
-        }
         .onChange(of: vm.isSuccess) { _, success in
             if success { dismiss() }
-        } .navigationTitle(NSLocalizedString("add_spot_title", comment:""))
+        }
+        .navigationTitle("Add A Spot")
     }
 }
-#Preview {
-    AddSpotView()
-}
+
+#Preview { AddSpotView() }
