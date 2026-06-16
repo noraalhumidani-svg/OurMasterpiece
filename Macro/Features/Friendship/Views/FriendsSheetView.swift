@@ -53,6 +53,9 @@ struct FriendsSheetView: View {
                         }
                     }
 
+                    SocialMediaComponent(username: friendshipVM.currentUsername)
+                    
+                    
                     VStack(spacing: 8) {
                         if friendshipVM.isLoading {
                             ProgressView().padding(.top, 40)

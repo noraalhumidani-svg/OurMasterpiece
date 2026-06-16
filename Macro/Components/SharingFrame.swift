@@ -1,8 +1,7 @@
 
 import SwiftUI
-
 struct SocialButtonComponent: View {
-
+    
     let imageName: String
     let color: Color
     let action: () -> Void
@@ -28,6 +27,7 @@ struct SocialButtonComponent: View {
 
 struct SocialMediaComponent: View {
 
+    var username: String = ""
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -44,7 +44,7 @@ struct SocialMediaComponent: View {
                     imageName: "snapchat",
                     color: .yellow,
                     action: {
-                        openApp("")
+                        openApp("Add me on Marreet! My username is @\(username)")
                     }
                 )
 Spacer()
@@ -52,7 +52,7 @@ Spacer()
                     imageName: "whatsApp",
                     color: .green,
                     action: {
-                        openApp("")
+                        openApp("Add me on Marreet! My username is @\(username)")
                     }
                 )
                 Spacer()
@@ -60,7 +60,7 @@ Spacer()
                     imageName: "insta",
                     color: .pink,
                     action: {
-                        openApp("")
+                        openApp("Add me on Marreet! My username is @\(username)")
                     }
                 )
                 Spacer()
@@ -68,8 +68,8 @@ Spacer()
                     imageName: "link",
                     color: .gray,
                     action: {
-                        openApp("")
-                    }
+                            UIPasteboard.general.string = "Add me on Marreet! My username is @\(username)"
+                        }
                 )
             }
         }
@@ -84,6 +84,7 @@ Spacer()
         .cornerRadius(26)
     }
 
+    
     private func openApp(_ urlString: String) {
 
         guard let url = URL(string: urlString) else {
@@ -91,6 +92,20 @@ Spacer()
         }
 
         openURL(url)
+    }
+    
+    
+    private func shareViaSheet(_ text: String) {
+        let activityVC = UIActivityViewController(
+            activityItems: [text],
+            applicationActivities: nil
+        )
+        
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let window = windowScene.windows.first,
+           let rootVC = window.rootViewController {
+            rootVC.present(activityVC, animated: true)
+        }
     }
 }
 
