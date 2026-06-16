@@ -44,7 +44,7 @@ struct SocialMediaComponent: View {
                     imageName: "snapchat",
                     color: .yellow,
                     action: {
-                        openApp("Add me on Marreet! My username is @\(username)")
+                        openApp("snapchat://send?text=Add me on Marreet! My username is @\(username)")
                     }
                 )
 Spacer()
@@ -52,7 +52,7 @@ Spacer()
                     imageName: "whatsApp",
                     color: .green,
                     action: {
-                        openApp("Add me on Marreet! My username is @\(username)")
+                        openApp("whatsapp://send?text=Add me on Marreet! My username is @\(username)")
                     }
                 )
                 Spacer()
@@ -60,17 +60,22 @@ Spacer()
                     imageName: "insta",
                     color: .pink,
                     action: {
-                        openApp("Add me on Marreet! My username is @\(username)")
-                    }
+                        openApp("instagram://")                    }
                 )
                 Spacer()
                 SocialButtonComponent(
-                    imageName: "link",
-                    color: .gray,
+                    imageName: "tiktok",
+                    color: .pink,
                     action: {
-                            UIPasteboard.general.string = "Add me on Marreet! My username is @\(username)"
-                        }
+                        openApp("tiktok://")                    }
                 )
+//                SocialButtonComponent(
+//                    imageName: "link",
+//                    color: .gray,
+//                    action: {
+//                            UIPasteboard.general.string = "Add me on Marreet! My username is @\(username)"
+//                        }
+//                )
             }
         }
         .padding(.horizontal, 24)
