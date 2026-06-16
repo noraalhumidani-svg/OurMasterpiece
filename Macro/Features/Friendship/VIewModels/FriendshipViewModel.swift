@@ -11,7 +11,7 @@ class FriendshipViewModel: ObservableObject {
     @Published var outgoingRequests : [OutgoingRequest]  = []
     @Published var isLoading        : Bool               = false
     @Published var error            : String?
-
+    @Published var currentUsername: String = ""
     // Tracks whether we've loaded at least once
     // so the sheet doesn't re-fetch every time it opens
     private var hasLoaded = false
@@ -31,14 +31,19 @@ class FriendshipViewModel: ObservableObject {
         defer { isLoading = false }
 
         do {
-            let response     = try await service.getFriendsList()
-            friends          = response.friends
-            incomingRequests = response.incomingRequests
-            outgoingRequests = response.outgoingRequests
-            hasLoaded        = true
-        } catch {
-            self.error = error.localizedDescription
-        }
+                let response     = try await service.getFriendsList()
+                friends          = response.friends
+                incomingRequests = response.incomingRequests
+                outgoingRequests = response.outgoingRequests
+                hasLoaded        = true
+                
+                
+                let profile      = try await ProfileService.shared.getProfile()
+                currentUsername  = profile.profile.username
+                
+            } catch {
+                self.error = error.localizedDescription
+            }
     }
 
     // ── Send invite ───────────────────────────────────────────────────────────

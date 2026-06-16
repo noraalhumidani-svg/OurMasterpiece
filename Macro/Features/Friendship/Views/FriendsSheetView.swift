@@ -52,7 +52,9 @@ struct FriendsSheetView: View {
                             print("clicking")
                         }
                     }
-
+                    
+                    SocialMediaComponent(username: friendshipVM.currentUsername)
+                    
                     VStack(spacing: 8) {
                         if friendshipVM.isLoading {
                             ProgressView().padding(.top, 40)
@@ -319,3 +321,6 @@ private struct EmptyStateText: View {
             .padding(.vertical, 12)
     }
 }
+
+    
+
